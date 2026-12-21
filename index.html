@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訪販 訪問記録</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#17202a;--muted:#667085;--line:#e4e7ec;--accent:#1769e0;--red:#d92d20;--redbg:#fef3f2;--green:#067647;--greenbg:#ecfdf3;--amber:#b54708;--amberbg:#fffaeb;--graybg:#f2f4f7}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
+h1{font-size:18px;margin:0 0 10px}.row{display:flex;gap:8px}.row>*{flex:1}
+input,select,button,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+button{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.55;cursor:default}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.building{width:100%;text-align:left;display:block;margin-bottom:8px}
+.name{font-weight:800;font-size:16px}.sub{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.badge{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--graybg)}
+.badge.red{background:var(--redbg);color:var(--red)}.badge.green{background:var(--greenbg);color:var(--green)}.badge.amber{background:var(--amberbg);color:var(--amber)}
+.rooms{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.room{padding:8px 11px;border-radius:999px;font-weight:700}
+.room.exclude{background:var(--redbg);color:var(--red);border-color:#fecdca}.room.follow{background:var(--amberbg);color:var(--amber);border-color:#fedf89}.room.target{background:var(--greenbg);color:var(--green);border-color:#abefc6}
+.codes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.codes button{padding:12px 4px;font-weight:700}.codes button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}textarea{width:100%;min-height:56px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none}
+.history{font-size:13px;line-height:1.7}.history div{border-top:1px solid var(--line);padding:7px 0}
+#modeBar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+#modeBar .spacer{flex:1}#modeBar button{padding:6px 10px;font-size:13px}
+.error{color:var(--red);font-size:13px;line-height:1.6;white-space:pre-wrap}
+@media(max-width:520px){.codes{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>訪販 訪問記録</h1>
+<div id="modeBar">
+  <span class="badge" id="modeBadge">本人用ローカルモード</span>
+  <span class="small" id="loginInfo"></span>
+  <span class="spacer"></span>
+  <button id="reloadBtn" class="hidden">最新に更新</button>
+  <button id="logoutBtn" class="hidden">ログアウト</button>
+</div>
+<div class="row" id="searchRow">
+<input id="q" type="search" placeholder="マンション名・住所で検索" autocomplete="off">
+<input id="member" placeholder="担当者名" style="flex:0 0 110px">
+</div>
+</header>
+<main>
+<section id="loginView" class="hidden">
+<div class="card">
+<b>メンバー ログイン</b>
+<p class="small">招待されたメールアドレスとパスワードでログインしてください。アカウントは管理者が招待します（自分では作れません）。</p>
+<label>メールアドレス</label>
+<input id="loginEmail" type="email" autocomplete="username" style="width:100%">
+<label>パスワード</label>
+<input id="loginPassword" type="password" autocomplete="current-password" style="width:100%">
+<button class="primary" id="loginBtn" style="width:100%;margin-top:14px">ログイン</button>
+<p class="error" id="loginError"></p>
+</div>
+</section>
+
+<section id="setPasswordView" class="hidden">
+<div class="card">
+<b>パスワードを設定</b>
+<p class="small">招待メールのリンクから来た人は、ここでパスワードを設定してください。次からはメールアドレスとこのパスワードでログインできます。</p>
+<label>新しいパスワード（6文字以上）</label>
+<input id="newPassword" type="password" autocomplete="new-password" style="width:100%">
+<label>もう一度入力</label>
+<input id="newPassword2" type="password" autocomplete="new-password" style="width:100%">
+<button class="primary" id="setPasswordBtn" style="width:100%;margin-top:14px">パスワードを設定して始める</button>
+<p class="error" id="setPasswordError"></p>
+</div>
+</section>
+
+<section id="listView">
+<p class="small" id="count"></p>
+<p class="error" id="listError"></p>
+<div id="results"></div>
+<div class="card">
+<b>データ</b>
+<p class="small" id="dataNote">記録はこの端末に保存されます。CSVで書き出して保管・共有できます。</p>
+<div class="row">
+<button id="exportBtn">CSV書き出し</button>
+<label style="margin:0"><span style="display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--text);font-size:16px">CSV読み込み</span><input id="importFile" type="file" accept=".csv" class="hidden"></label>
+</div>
+</div>
+</section>
+
+<section id="detailView" class="hidden">
+<button id="backBtn">← 一覧に戻る</button>
+<div class="card" id="detail"></div>
+<div class="card">
+<b>部屋を記録</b>
+<label>部屋番号</label>
+<input id="roomInput" inputmode="numeric" placeholder="例: 305" style="width:100%">
+<label>結果コード</label>
+<div class="codes" id="codes"></div>
+<label>メモ（任意）</label>
+<textarea id="memo" placeholder="例: 平日夕方に再訪"></textarea>
+<button class="primary" id="saveBtn" style="width:100%;margin-top:12px">記録する</button>
+<p class="error" id="saveError"></p>
+<p class="small">2・3・6は次回から除外、4・5・7は再訪対象として残ります。</p>
+</div>
+<div class="card"><b>この棟の記録</b><div class="history" id="history"></div></div>
+</section>
+</main>
+<!-- config.js に Supabase の URL と anon key を入れるとメンバー共有モードになる。
+     空のまま／ファイルが無ければ本人用ローカルモード（data.js + localStorage）で動く。
+     共有モードで公開する時は data.js を公開しないこと（物件データはDB側に置く）。 -->
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const CODES={1:"不在",2:"インターホンアウト",3:"対面後拒否",4:"主権不在",5:"商談",6:"獲得",7:"再訪"};
+const EXCLUDE=new Set([2,3,6]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---- 設定とモード判定 ----
+const CONFIG=(typeof SUPABASE_CONFIG!=="undefined"&&SUPABASE_CONFIG)||{};
+const SB_URL=String(CONFIG.url||"").replace(/\/+$/,"");
+const SB_KEY=String(CONFIG.anonKey||"");
+const SHARED=!!(SB_URL&&SB_KEY);
+const LOCAL_BUILDINGS=(typeof BUILDINGS!=="undefined"&&Array.isArray(BUILDINGS))?BUILDINGS:[];
+const LOCAL_SEED=(typeof SEED_VISITS!=="undefined"&&Array.isArray(SEED_VISITS))?SEED_VISITS:[];
+
+let buildings=SHARED?[]:LOCAL_BUILDINGS;
+let visits=[];
+let session=null;      // {access_token, refresh_token, user}
+let profile=null;      // members テーブルの自分の行
+let current=null,selectedCode=3;
+
+if(!SHARED){
+  visits=JSON.parse(localStorage.getItem("hohan_visits")||"null");
+  if(!visits){visits=LOCAL_SEED.slice();saveLocal();}
+}
+function saveLocal(){if(!SHARED)localStorage.setItem("hohan_visits",JSON.stringify(visits));}
+
+$("member").value=localStorage.getItem("hohan_member")||"山口";
+$("member").onchange=e=>localStorage.setItem("hohan_member",e.target.value);
+if(SHARED){
+  $("modeBadge").textContent="メンバー共有モード";
+  $("member").disabled=true;
+  $("dataNote").textContent="記録は共有データベースに保存され、メンバー全員に反映されます。CSV書き出しはバックアップ用です。";
+}
+
+// ---- Supabase REST / Auth（fetchのみ、CDN不使用） ----
+async function sbFetch(path,opts){
+  opts=opts||{};
+  const headers=Object.assign({"apikey":SB_KEY,"Content-Type":"application/json"},opts.headers||{});
+  if(session&&session.access_token)headers["Authorization"]="Bearer "+session.access_token;
+  let res=await fetch(SB_URL+path,Object.assign({},opts,{headers}));
+  if(res.status===401&&session&&session.refresh_token&&!opts._retried){
+    if(await refreshSession()){
+      return sbFetch(path,Object.assign({},opts,{_retried:true}));
+    }
+  }
+  return res;
+}
+async function sbJson(path,opts){
+  const res=await sbFetch(path,opts);
+  const text=await res.text();
+  let data=null;try{data=text?JSON.parse(text):null;}catch(e){}
+  if(!res.ok){
+    const msg=(data&&(data.message||data.msg||data.error_description||data.error))||text||("HTTP "+res.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+async function refreshSession(){
+  try{
+    const res=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{
+      method:"POST",
+      headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({refresh_token:session.refresh_token})
+    });
+    if(!res.ok)return false;
+    session=await res.json();
+    localStorage.setItem("hohan_session",JSON.stringify(session));
+    return true;
+  }catch(e){return false;}
+}
+async function login(email,password){
+  const res=await fetch(SB_URL+"/auth/v1/token?grant_type=password",{
+    method:"POST",
+    headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({email,password})
+  });
+  const data=await res.json().catch(()=>null);
+  if(!res.ok)throw new Error((data&&(data.error_description||data.msg||data.message))||"ログインに失敗しました");
+  session=data;
+  localStorage.setItem("hohan_session",JSON.stringify(session));
+}
+async function logout(){
+  try{await sbFetch("/auth/v1/logout",{method:"POST"});}catch(e){}
+  session=null;profile=null;buildings=[];visits=[];
+  localStorage.removeItem("hohan_session");
+  showLogin("");
+}
+async function fetchAll(table,query){
+  const out=[];const page=1000;
+  for(let from=0;;from+=page){
+    const res=await sbFetch("/rest/v1/"+table+"?"+query,{
+      headers:{"Range-Unit":"items","Range":from+"-"+(from+page-1)}
+    });
+    const text=await res.text();
+    let data=null;try{data=text?JSON.parse(text):null;}catch(e){}
+    if(!res.ok)throw new Error((data&&(data.message||data.msg))||text||("HTTP "+res.status));
+    if(!Array.isArray(data)||data.length===0)break;
+    out.push.apply(out,data);
+    if(data.length<page)break;
+  }
+  return out;
+}
+function mapBuilding(r){
+  return {id:r.id,name:r.name,addr:r.address||"",total:r.total_units,applied:r.applied,
+    al:r.auto_lock||"",wifi:r.free_wifi||"",intro:r.introduced||"",
+    installed:Array.isArray(r.installed_rooms)?r.installed_rooms:[]};
+}
+function mapVisit(r){
+  return {id:r.id,buildingId:r.building_id,building:r.building_name,room:r.room,code:r.code,
+    status:r.status||CODES[r.code]||"",memo:r.memo||"",date:r.visited_on||"",
+    member:r.member_name||"",memberId:r.member_id||null};
+}
+async function loadShared(){
+  $("count").textContent="読み込み中…";
+  const rows=await sbJson("/rest/v1/members?id=eq."+encodeURIComponent(session.user.id)+"&select=*");
+  profile=rows&&rows[0];
+  if(!profile||!profile.active){
+    throw new Error("このアカウントはメンバー登録が完了していません。管理者に、membersテーブルへの登録を頼んでください。あなたのUUID: "+session.user.id);
+  }
+  $("member").value=profile.name||"";
+  $("loginInfo").textContent=profile.name+" さん";
+  const [bRows,vRows]=await Promise.all([
+    fetchAll("buildings","select=*&order=name.asc"),
+    fetchAll("visits","select=*&order=created_at.asc,id.asc")
+  ]);
+  buildings=bRows.map(mapBuilding);
+  visits=vRows.map(mapVisit);
+}
+function showLogin(msg){
+  $("setPasswordView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  $("listView").classList.add("hidden");
+  $("detailView").classList.add("hidden");
+  $("searchRow").classList.add("hidden");
+  $("reloadBtn").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("loginInfo").textContent="";
+  $("loginError").textContent=msg||"";
+}
+function showApp(){
+  $("setPasswordView").classList.add("hidden");
+  $("loginView").classList.add("hidden");
+  $("listView").classList.remove("hidden");
+  $("searchRow").classList.remove("hidden");
+  if(SHARED){$("reloadBtn").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");}
+  renderList();
+  if(current)renderDetail();
+}
+async function enterShared(){
+  try{
+    await loadShared();
+    showApp();
+  }catch(e){
+    showLogin("読み込みに失敗しました: "+e.message);
+    $("logoutBtn").classList.remove("hidden");
+  }
+}
+$("loginBtn").onclick=async()=>{
+  $("loginBtn").disabled=true;$("loginError").textContent="";
+  try{
+    await login($("loginEmail").value.trim(),$("loginPassword").value);
+    $("loginPassword").value="";
+    await enterShared();
+  }catch(e){
+    $("loginError").textContent=e.message;
+  }finally{$("loginBtn").disabled=false;}
+};
+$("logoutBtn").onclick=logout;
+$("reloadBtn").onclick=async()=>{
+  $("reloadBtn").disabled=true;
+  try{await loadShared();renderList();if(current)renderDetail();}
+  catch(e){$("listError").textContent="更新に失敗しました: "+e.message;}
+  finally{$("reloadBtn").disabled=false;}
+};
+
+// ---- 共通表示ロジック（ローカル／共有で共通） ----
+function norm(s){return String(s||"").toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\s/g,"");}
+function buildingVisits(b){return visits.filter(v=>v.buildingId===b.id||norm(v.building)===norm(b.name)||(v.building&&norm(b.name).includes(norm(v.building))));}
+function roomState(b){
+  const m=new Map();
+  (b.installed||[]).forEach(r=>m.set(String(r),{room:String(r),code:6,label:"設置先",exclude:true}));
+  buildingVisits(b).forEach(v=>{
+    m.set(String(v.room),{room:String(v.room),code:+v.code,label:v.status||CODES[v.code],exclude:EXCLUDE.has(+v.code),memo:v.memo,date:v.date,member:v.member});
+  });
+  return [...m.values()].sort((a,b)=>(parseInt(a.room)||99999)-(parseInt(b.room)||99999));
+}
+function renderList(){
+  const q=norm($("q").value);
+  const list=buildings.filter(b=>!q||norm(b.name).includes(q)||norm(b.addr).includes(q));
+  $("count").textContent=q?`${list.length}棟（先頭50棟を表示）`:`全${buildings.length}棟。マンション名か住所で検索してください。`;
+  $("results").innerHTML=list.slice(0,50).map(b=>{
+    const rooms=roomState(b),ex=rooms.filter(r=>r.exclude).length;
+    const total=parseInt(b.total)||0;
+    return `<button class="building" data-id="${esc(b.id)}"><div class="name">${esc(b.name)}</div><div class="sub">${esc(b.addr)}<br>${esc(b.total==null?"-":b.total)}戸・申込${esc(b.applied||0)}・導入${esc(b.intro||"-")}</div><div class="badges"><span class="badge">オートロック ${esc(b.al||"未確認")}</span><span class="badge">無料Wi-Fi ${esc(b.wifi||"未確認")}</span><span class="badge red">除外 ${ex}部屋</span>${total?`<span class="badge green">対象 約${Math.max(total-ex,0)}戸</span>`:""}</div></button>`;
+  }).join("");
+  document.querySelectorAll(".building").forEach(el=>el.onclick=()=>openBuilding(el.dataset.id));
+}
+function openBuilding(id){
+  current=buildings.find(b=>String(b.id)===String(id));
+  if(!current)return;
+  $("listView").classList.add("hidden");$("detailView").classList.remove("hidden");window.scrollTo(0,0);
+  renderDetail();
+}
+function renderDetail(){
+  const b=current,rooms=roomState(b),ex=rooms.filter(r=>r.exclude),follow=rooms.filter(r=>!r.exclude);
+  const total=parseInt(b.total)||0;
+  $("detail").innerHTML=`<div class="name" style="font-size:20px">${esc(b.name)}</div><div class="sub">${esc(b.addr)}<br>${esc(b.total==null?"-":b.total)}戸・申込${esc(b.applied||0)}・導入${esc(b.intro||"-")}・オートロック ${esc(b.al||"未確認")}・無料Wi-Fi ${esc(b.wifi||"未確認")}</div>
+  <div class="badges"><span class="badge red">次回回らない ${ex.length}部屋</span><span class="badge amber">再訪・残す ${follow.length}部屋</span>${total?`<span class="badge green">回る対象 約${Math.max(total-ex.length,0)}戸</span>`:""}</div>
+  <label>次回回らない部屋（タップで部屋番号入力）</label><div class="rooms">${ex.map(r=>`<button class="room exclude" data-room="${esc(r.room)}">${esc(r.room)}</button>`).join("")||'<span class="small">なし</span>'}</div>
+  <label>再訪・残す部屋</label><div class="rooms">${follow.map(r=>`<button class="room follow" data-room="${esc(r.room)}">${esc(r.room)}</button>`).join("")||'<span class="small">なし</span>'}</div>`;
+  document.querySelectorAll(".room").forEach(el=>el.onclick=()=>{$("roomInput").value=el.dataset.room;});
+  const hist=buildingVisits(b).slice().reverse();
+  $("history").innerHTML=hist.map(v=>`<div>${esc(v.date||"日付不明")} ${esc(v.member||"")} <b>${esc(v.room)}</b> ${esc(v.code)} ${esc(v.status||CODES[v.code]||"")} ${esc(v.memo||"")}</div>`).join("")||'<p class="small">記録なし</p>';
+}
+$("codes").innerHTML=Object.entries(CODES).map(([c,label])=>`<button data-code="${c}" class="${+c===selectedCode?"sel":""}">${c}<br>${label}</button>`).join("");
+document.querySelectorAll("#codes button").forEach(el=>el.onclick=()=>{selectedCode=+el.dataset.code;document.querySelectorAll("#codes button").forEach(x=>x.classList.toggle("sel",+x.dataset.code===selectedCode));});
+
+$("saveBtn").onclick=async()=>{
+  const room=$("roomInput").value.trim();
+  if(!room){alert("部屋番号を入れてください");return;}
+  $("saveError").textContent="";$("saveBtn").disabled=true;
+  const today=new Date();
+  const dateStr=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  try{
+    if(SHARED){
+      const inserted=await sbJson("/rest/v1/visits",{
+        method:"POST",
+        headers:{"Prefer":"return=representation"},
+        body:JSON.stringify({
+          visited_on:dateStr,
+          member_id:session.user.id,
+          member_name:profile?profile.name:"",
+          building_id:current.id,
+          building_name:current.name,
+          room:room,
+          code:selectedCode,
+          status:CODES[selectedCode],
+          memo:$("memo").value.trim()
+        })
+      });
+      if(Array.isArray(inserted)&&inserted[0])visits.push(mapVisit(inserted[0]));
+    }else{
+      visits.push({buildingId:current.id,building:current.name,room,code:selectedCode,status:CODES[selectedCode],memo:$("memo").value.trim(),date:dateStr,member:$("member").value.trim()||"山口"});
+      saveLocal();
+    }
+    $("roomInput").value="";$("memo").value="";
+    renderDetail();renderList();
+  }catch(e){
+    $("saveError").textContent="保存に失敗しました（入力は残してあります）: "+e.message;
+  }finally{$("saveBtn").disabled=false;}
+};
+$("backBtn").onclick=()=>{$("detailView").classList.add("hidden");$("listView").classList.remove("hidden");renderList();};
+$("q").oninput=renderList;
+$("exportBtn").onclick=()=>{
+  const head=["訪問日","担当者","マンション名","棟ID","部屋番号","結果コード","結果","メモ"];
+  const lines=[head.join(",")].concat(visits.map(v=>[v.date||"",v.member||"",v.building||"",v.buildingId||"",v.room,v.code,v.status||CODES[v.code]||"",v.memo||""].map(x=>`"${String(x).replaceAll('"','""')}"`).join(",")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"}));a.download="訪問記録.csv";a.click();
+};
+function parseCsv(text){
+  const rows=[];let row=[],cell="",inQ=false;
+  text=text.replace(/^\ufeff/,"");
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQ){
+      if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else inQ=false;}
+      else cell+=c;
+    }else if(c==='"')inQ=true;
+    else if(c===","){row.push(cell);cell="";}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);cell="";rows.push(row);row=[];}
+    else cell+=c;
+  }
+  if(cell!==""||row.length){row.push(cell);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x!==""));
+}
+$("importFile").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const rows=parseCsv(await file.text()).slice(1);
+    const items=rows.filter(c=>c.length>=6).map(c=>({
+      date:c[0],member:c[1],building:c[2],buildingId:c[3],room:c[4],code:+c[5],status:c[6]||"",memo:c[7]||""
+    })).filter(v=>v.room&&v.code>=1&&v.code<=7);
+    if(SHARED){
+      if(!confirm(items.length+"件を共有データベースに登録します。よろしいですか？"))return;
+      for(let i=0;i<items.length;i+=500){
+        const chunk=items.slice(i,i+500).map(v=>({
+          visited_on:/^\d{4}-\d{2}-\d{2}$/.test(v.date)?v.date:null,
+          member_id:session.user.id,
+          member_name:v.member||(profile?profile.name:""),
+          building_id:buildings.some(b=>String(b.id)===String(v.buildingId))?v.buildingId:null,
+          building_name:v.building,room:v.room,code:v.code,
+          status:v.status||CODES[v.code],memo:v.memo
+        }));
+        await sbJson("/rest/v1/visits",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(chunk)});
+      }
+      await loadShared();
+    }else{
+      visits.push.apply(visits,items);saveLocal();
+    }
+    renderList();if(current)renderDetail();
+    alert(items.length+"件を読み込みました");
+  }catch(err){
+    alert("読み込みに失敗しました: "+err.message);
+  }finally{e.target.value="";}
+};
+
+// ---- 招待・再設定メールのリンク受け取り ----
+// Supabase の招待リンクは Site URL に #access_token=...&type=invite を付けて戻ってくる。
+// ここで拾わないとパスワードを設定する画面が出ず、ログインできないまま詰まる。
+function showSetPassword(){
+  $("loginView").classList.add("hidden");
+  $("listView").classList.add("hidden");
+  $("detailView").classList.add("hidden");
+  $("searchRow").classList.add("hidden");
+  $("reloadBtn").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("setPasswordView").classList.remove("hidden");
+}
+$("setPasswordBtn").onclick=async()=>{
+  const pw=$("newPassword").value;
+  $("setPasswordError").textContent="";
+  if(pw.length<6){$("setPasswordError").textContent="パスワードは6文字以上にしてください。";return;}
+  if(pw!==$("newPassword2").value){$("setPasswordError").textContent="2つのパスワードが一致しません。";return;}
+  $("setPasswordBtn").disabled=true;
+  try{
+    await sbJson("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:pw})});
+    localStorage.setItem("hohan_session",JSON.stringify(session));
+    history.replaceState(null,"",location.pathname+location.search);
+    $("newPassword").value="";$("newPassword2").value="";
+    await enterShared();
+  }catch(e){
+    $("setPasswordError").textContent="設定に失敗しました: "+e.message;
+  }finally{$("setPasswordBtn").disabled=false;}
+};
+async function handleAuthRedirect(){
+  const hash=new URLSearchParams(location.hash.replace(/^#/,""));
+  const err=hash.get("error_description")||hash.get("error");
+  if(err){history.replaceState(null,"",location.pathname+location.search);showLogin("リンクが使えませんでした: "+err+"。管理者に招待を送り直してもらってください。");return true;}
+  const token=hash.get("access_token");
+  if(!token)return false;
+  session={access_token:token,refresh_token:hash.get("refresh_token")||"",user:null};
+  try{
+    session.user=await sbJson("/auth/v1/user");
+  }catch(e){
+    session=null;
+    history.replaceState(null,"",location.pathname+location.search);
+    showLogin("リンクの確認に失敗しました: "+e.message+"。管理者に招待を送り直してもらってください。");
+    return true;
+  }
+  const type=hash.get("type")||"";
+  if(type==="invite"||type==="recovery"||type==="signup"){
+    showSetPassword();
+  }else{
+    localStorage.setItem("hohan_session",JSON.stringify(session));
+    history.replaceState(null,"",location.pathname+location.search);
+    enterShared();
+  }
+  return true;
+}
+
+// ---- 起動 ----
+if(SHARED){
+  handleAuthRedirect().then(handled=>{
+    if(handled)return;
+    try{session=JSON.parse(localStorage.getItem("hohan_session")||"null");}catch(e){session=null;}
+    if(session&&session.access_token&&session.user){
+      enterShared();
+    }else{
+      showLogin("");
+    }
+  });
+}else{
+  showApp();
+}
+</script>
+</body>
+</html>
