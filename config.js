@@ -7,5 +7,9 @@
 // service_role key は絶対にここへ書かないでください。
 const SUPABASE_CONFIG = {
   url: "https://xycmetysbnkltjxnevpt.supabase.co",
-  anonKey: "sb_publishable_cY6hZF-sYsk5ti6ZsEhagA_wxLgD1kv"
+  anonKey: "sb_publishable_cY6hZF-sYsk5ti6ZsEhagA_wxLgD1kv",
+  // プッシュ通知の公開鍵（VAPID public key）。READMEの通知設定の段取りで生成して入れる。
+  // 公開鍵は公開してよい。秘密鍵（private key）はここにもGitHubにも絶対に書かず、
+  // SupabaseのEdge FunctionのSecretsにだけ入れる。
+  vapidPublicKey: "BF3444wGDk9F7_CA_FWHS4trMAu3FN9708KAmzuxfA8TSMCWU1Dfrw44C9ND1tpaJRLhhhUCP3R4_GAF9mGLnso"
 };
