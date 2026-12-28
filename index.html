@@ -2,1618 +2,2183 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>訪販 訪問記録</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1769e0">
+<meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="訪販記録">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#17202a;--muted:#667085;--line:#e4e7ec;--accent:#1769e0;--red:#d92d20;--redbg:#fef3f2;--green:#067647;--greenbg:#ecfdf3;--amber:#b54708;--amberbg:#fffaeb;--graybg:#f2f4f7}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text)}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
-h1{font-size:18px;margin:0 0 10px}.row{display:flex;gap:8px}.row>*{flex:1}
-input,select,button,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--text)}
-button{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-button:disabled{opacity:.55;cursor:default}
-main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.building{width:100%;text-align:left;display:block;margin-bottom:8px}
-.name{font-weight:800;font-size:16px}.sub{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.badge{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--graybg)}
-.badge.red{background:var(--redbg);color:var(--red)}.badge.green{background:var(--greenbg);color:var(--green)}.badge.amber{background:var(--amberbg);color:var(--amber)}
-.rooms{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.room{padding:8px 11px;border-radius:999px;font-weight:700}
-.room.exclude{background:var(--redbg);color:var(--red);border-color:#fecdca}.room.follow{background:var(--amberbg);color:var(--amber);border-color:#fedf89}
-label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}textarea{width:100%;min-height:48px}
-.small{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none!important}
-.history{font-size:13px;line-height:1.7}.history div{border-top:1px solid var(--line);padding:7px 0}
-#modeBar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-#modeBar .spacer{flex:1}#modeBar button{padding:6px 10px;font-size:13px}
-.error{color:var(--red);font-size:13px;line-height:1.6;white-space:pre-wrap}
-.notice{background:var(--amberbg);color:var(--amber);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:12px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;font-weight:700;padding:11px 2px;font-size:14px}.tabs button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-top:1px solid var(--line);padding:7px 4px;text-align:right}th:first-child,td:first-child{text-align:left}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.kpi{background:var(--graybg);border-radius:10px;padding:10px;text-align:center}.kpi b{font-size:20px;display:block}.kpi span{font-size:12px;color:var(--muted)}
-.memberRow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0;flex-wrap:wrap}.memberRow .grow{flex:1;min-width:110px}
-.bigRoom{font-size:44px;font-weight:800;text-align:center;padding:8px 0 2px}
-.floorLabel{text-align:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+:root{--bg:#fff;--surface:#fafafa;--text:#111;--muted:#6b7280;--line:#e5e7eb;--accent:#1769e0;--danger:#b42318}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:var(--text);max-width:100%}
+button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+button:active{background:var(--surface)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:active{background:var(--accent);opacity:.85}
+button:disabled{opacity:.45;cursor:default}
+button.plain{border:0;padding:6px 8px;color:var(--accent);font-weight:600}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+textarea{min-height:64px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
+.hidden{display:none!important}
+.small{font-size:13px;color:var(--muted)}
+.error{color:var(--danger);font-size:13px;white-space:pre-wrap}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+/* 上部は固定高。タブ切替でレイアウトが動かない */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;max-width:760px;margin:0 auto}
+.topbar .title{font-size:16px;font-weight:700;letter-spacing:.01em}
+.topbar .who{font-size:13px;color:var(--muted);margin-left:10px;font-weight:400}
+#menuBtn{border:0;width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:#fff}
+#menuBtn span{display:block;height:2px;background:var(--text);border-radius:1px}
+.tabs{display:flex;max-width:760px;margin:0 auto;padding:0 8px}
+.tabs button{flex:1;border:0;border-radius:0;padding:11px 2px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;background:#fff}
+.tabs button.sel{color:var(--text);font-weight:700;border-bottom-color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px;width:100%}
+section>h2{font-size:15px;font-weight:700;margin:28px 0 4px}
+section>h2:first-child{margin-top:0}
+.notice{border-left:3px solid var(--accent);background:var(--surface);padding:10px 12px;font-size:13px;margin-bottom:16px}
+.notice button{margin-left:8px;padding:6px 10px}
+/* 一覧は罫線で区切る。カードで囲まない */
+.list{border-top:1px solid var(--line)}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 2px;background:#fff}
+.item .name{font-weight:600;font-size:16px}
+.item .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.meta{color:var(--muted);font-size:13px;margin-top:4px}
+.meta b{color:var(--text);font-weight:600}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:4px 4px 0 0}
+.tag.warn{color:var(--danger);border-color:currentColor;font-weight:600}
+.tag.accent{color:var(--accent);border-color:currentColor;font-weight:600}
+/* ホームの大きな数字 */
+.hero{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero>div{padding:18px 4px 14px}
+.hero>div+div{border-left:1px solid var(--line);padding-left:18px}
+.hero .num{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hero .cap{font-size:13px;color:var(--muted);margin-top:6px}
+.hero .goal{font-size:13px;color:var(--muted)}
+.hero .goal b{color:var(--accent);font-weight:700}
+.progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:8px 0 2px}
+.progress>div{height:100%;background:var(--accent)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.metrics>div{padding:14px 4px}
+.metrics .num{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.metrics .cap{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:right;word-break:break-word}
+th{color:var(--muted);font-weight:500;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+.rooms{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.room{padding:7px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.room.exclude{color:var(--muted);text-decoration:line-through}
+.room.follow{border-color:var(--accent);color:var(--accent)}
+.filters{display:flex;gap:8px;margin:10px 0}
+.filters button{flex:1;padding:9px 4px;font-size:14px;color:var(--muted)}
+.filters button.sel{color:#fff;background:var(--text);border-color:var(--text);font-weight:600}
+.bigRoom{font-size:56px;font-weight:800;text-align:center;line-height:1.1;padding:14px 0 0;font-variant-numeric:tabular-nums}
+.bigRoom span{font-size:18px;font-weight:600}
+.floorLabel{text-align:center;color:var(--muted);font-size:14px;margin-bottom:12px}
 .resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.resultGrid button{padding:16px 6px;font-size:17px;font-weight:700}
-.resultGrid button.faceBtn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.resultGrid button{padding:18px 6px;font-size:17px;font-weight:600}
+.resultGrid button.faceBtn{background:var(--accent);border-color:var(--accent);color:#fff}
 .floorGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.floorGrid button{padding:14px 6px;font-weight:700;background:var(--graybg)}
-.authRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.authRow button{padding:13px 6px;font-weight:700}.authRow button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
-.slotRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
-.slotRow button{padding:12px 2px;font-weight:700}.slotRow button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
-.floorPick{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.floorPick button{padding:10px 14px;font-weight:700}
-.progress{height:10px;background:var(--graybg);border-radius:999px;overflow:hidden;margin:4px 0 10px}
-.progress>div{height:100%;background:var(--accent);border-radius:999px}
-.undoSmall{padding:6px 10px;font-size:13px}
-.delBtn{float:right;padding:4px 8px;font-size:12px}
+.floorGrid button{padding:14px 6px;font-weight:600;background:var(--surface)}
+.authRow,.slotRow{display:grid;gap:8px;margin:10px 0}
+.authRow{grid-template-columns:1fr 1fr}.slotRow{grid-template-columns:repeat(4,1fr)}
+.authRow button,.slotRow button{padding:13px 4px;font-weight:600}
+.authRow button.sel,.slotRow button.sel{background:var(--text);border-color:var(--text);color:#fff}
+.floorPick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.floorPick button{padding:10px 14px;font-weight:600}
+.histRow{border-bottom:1px solid var(--line);padding:9px 2px;font-size:14px;display:flex;gap:8px;align-items:baseline}
+.histRow .grow{flex:1;min-width:0}
+.contractName{font-size:20px;font-weight:800}
+.rankRow{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:10px 2px}
+.rankRow .no{color:var(--muted);font-variant-numeric:tabular-nums;width:24px}
+.rankRow .nm{flex:1;font-weight:600}
+.rankRow .ct{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.rankRow.me .nm{color:var(--accent)}
+/* 右上の3本線メニュー（右から開く） */
+#drawerWrap{position:fixed;inset:0;z-index:40}
+#drawerBg{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#drawer{position:absolute;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;border-left:1px solid var(--line);padding:16px;overflow-y:auto}
+#drawer h2{font-size:15px;margin:4px 0 12px}
+#drawer .menuItem{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;font-size:16px;background:#fff}
+.checkRow{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px;color:var(--text);margin:0}
+.checkRow input{width:20px;height:20px;flex:0 0 auto}
+.authBox{max-width:400px;margin:32px auto}
+.authBox h2{font-size:20px;margin:0 0 4px}
+.routeSummary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 2px;margin:12px 0}
+.routeSummary .nums{display:flex;gap:20px;flex-wrap:wrap}
+.routeSummary .nums div b{font-size:24px;font-variant-numeric:tabular-nums}
+.routeSummary .nums div span{display:block;font-size:12px;color:var(--muted)}
+@media (min-width:760px){.hero .num{font-size:64px}}
 </style>
 </head>
 <body>
 <header>
-<h1>訪販 訪問記録</h1>
-<div id="modeBar">
-  <span class="badge" id="modeBadge">本人用ローカルモード</span>
-  <span class="badge amber hidden" id="queueBadge"></span>
-  <span class="small" id="loginInfo"></span>
-  <span class="spacer"></span>
-  <button id="syncBtn" class="hidden">同期する</button>
-  <button id="reloadBtn" class="hidden">最新に更新</button>
-  <button id="logoutBtn" class="hidden">ログアウト</button>
-</div>
-<div class="row" id="searchRow">
-<input id="q" type="search" placeholder="マンション名・住所で検索" autocomplete="off">
-<input id="member" placeholder="担当者名" style="flex:0 0 110px">
-</div>
+  <div class="topbar">
+    <div class="title">訪販 訪問記録<span class="who" id="who"></span></div>
+    <button id="menuBtn" class="hidden" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs hidden" id="tabs">
+    <button data-tab="home" class="sel">ホーム</button>
+    <button data-tab="property">物件</button>
+    <button data-tab="revisit">再訪</button>
+    <button data-tab="stats">統計</button>
+    <button data-tab="goals">目標設定</button>
+  </nav>
 </header>
 <main>
-<div class="notice hidden" id="dbNotice"></div>
-<div class="notice hidden" id="notifyBanner"></div>
-<section id="loginView" class="hidden">
-<div class="card">
-<b>メンバー ログイン</b>
-<p class="small">招待されたメールアドレスとパスワードでログインしてください。アカウントは管理者が招待します（自分では作れません）。</p>
-<label>メールアドレス</label>
-<input id="loginEmail" type="email" autocomplete="username" style="width:100%">
-<label>パスワード</label>
-<input id="loginPassword" type="password" autocomplete="current-password" style="width:100%">
-<button class="primary" id="loginBtn" style="width:100%;margin-top:14px">ログイン</button>
-<p class="error" id="loginError"></p>
-</div>
-</section>
+<div class="notice hidden" id="notice"></div>
 
-<section id="setPasswordView" class="hidden">
-<div class="card">
-<b>パスワードを設定</b>
-<p class="small">招待メールのリンクから来た人は、ここでパスワードを設定してください。次からはメールアドレスとこのパスワードでログインできます。</p>
-<label>新しいパスワード（6文字以上）</label>
-<input id="newPassword" type="password" autocomplete="new-password" style="width:100%">
-<label>もう一度入力</label>
-<input id="newPassword2" type="password" autocomplete="new-password" style="width:100%">
-<button class="primary" id="setPasswordBtn" style="width:100%;margin-top:14px">パスワードを設定して始める</button>
-<p class="error" id="setPasswordError"></p>
-</div>
-</section>
-
-<nav class="tabs hidden" id="tabs">
-<button data-tab="list" class="sel">物件</button>
-<button data-tab="presence" id="presenceTab">稼働中</button>
-<button data-tab="revisit">再訪</button>
-<button data-tab="stats">統計</button>
-<button data-tab="admin" id="adminTab" class="hidden">管理</button>
-</nav>
-
-<section id="presenceView" class="hidden">
-<div class="card"><b>現在稼働中</b><div id="presenceBody"></div>
-<p class="small">最後に記録してから60分たつと稼働中から外れます。同じ棟を2人で分担している場合は、その棟に2人並んで表示されます。</p></div>
-</section>
-
-<section id="revisitView" class="hidden">
-<div class="card"><b>アポ（日時順）</b><div class="history" id="apptBody"></div></div>
-<div class="card"><b>再訪</b><div class="history" id="revisitBody"></div></div>
-</section>
-
-<section id="statsView" class="hidden">
-<div class="card"><b>統計</b>
-<label>期間</label>
-<select id="statsPeriod" style="width:100%">
-<option value="today">今日</option><option value="week">今週（月曜から）</option>
-<option value="month" selected>今月</option><option value="all">全期間</option>
-</select>
-<div id="statsBody"></div>
-<p class="small">統計に入るのは、回った総戸数を入れて締めた回だけです。総戸数を入れていない回は不在を割り出せないので除外します。日付不明の初期メモと契約済みの除外記録も入りません。不在は「総戸数 − 不在以外の記録」で割り出します。接触＝インターホンアウト＋対面、宅内数は商談（中）の件数です。</p>
+<section id="loginView" class="hidden"><div class="authBox">
+  <h2>ログイン</h2>
+  <label>メールアドレス</label>
+  <input id="loginEmail" type="email" autocomplete="username">
+  <label>パスワード</label>
+  <input id="loginPassword" type="password" autocomplete="current-password">
+  <button class="primary" id="loginBtn" style="width:100%;margin-top:18px;padding:13px">ログイン</button>
+  <p class="error" id="loginError"></p>
 </div></section>
 
-<section id="adminView" class="hidden">
-<div class="card"><b>メンバー管理</b><div id="membersBody"></div>
-<label>メンバー追加（招待後にSupabaseのUsersでUUIDをコピーして貼る）</label>
-<input id="newMemberId" placeholder="UUID" style="width:100%;margin-bottom:8px">
-<div class="row"><input id="newMemberName" placeholder="名前">
-<select id="newMemberRole"><option value="member">member</option><option value="admin">admin</option></select></div>
-<button id="addMemberBtn" style="width:100%;margin-top:8px">メンバーとして登録</button>
-<p class="small">新しいメンバーの招待はSupabaseのAuthentication → Users → Invite userから送ってください。招待しただけではこの一覧に出ないので、Users画面のUUIDを上の欄に貼って登録すると使えるようになります。自分の権限・有効／停止は、誤って管理者を失わないようここでは変更できません。</p>
-<p class="error" id="adminError"></p></div>
-<div class="card"><b>稼働中表示の設定</b>
-<label>見える範囲</label>
-<select id="presenceVisibility" style="width:100%">
-<option value="admin">管理者だけ</option>
-<option value="all">全員</option>
-<option value="hidden">非表示</option>
-</select>
-<p class="small">管理者には常に見えます。非表示にすると一般メンバーには稼働中タブ自体が出ません。</p>
-</div>
-<div class="card"><b>通知の受け取る範囲（管理者設定）</b>
-<label>稼働開始の通知（その日の初稼働だけ）</label>
-<select id="notifyStartScope" style="width:100%">
-<option value="admin">管理者だけ</option>
-<option value="all">全員</option>
-<option value="none">送らない</option>
-</select>
-<label>契約の通知</label>
-<select id="notifyContractScope" style="width:100%">
-<option value="admin">管理者だけ</option>
-<option value="all">全員</option>
-<option value="none">送らない</option>
-</select>
-<p class="small">アポ通知は本人だけ、目標達成は本人以外の全員に送ります。種類ごとのON／OFFは各メンバーが自分の通知設定で切り替えます。</p>
-</div>
-<div class="card"><b>月目標の設定</b><div id="goalsBody"></div>
-<p class="small">メンバーごとの月の訪問数・契約数の目標です。0にすると目標なしになります。進捗は統計タブに出ます。</p>
-</div>
-<div class="card"><b>最近の記録（管理者）</b><div class="history" id="adminVisits"></div></div>
+<section id="setPasswordView" class="hidden"><div class="authBox">
+  <h2>パスワードを設定</h2>
+  <label>新しいパスワード（6文字以上）</label>
+  <input id="newPassword" type="password" autocomplete="new-password">
+  <label>もう一度入力</label>
+  <input id="newPassword2" type="password" autocomplete="new-password">
+  <button class="primary" id="setPasswordBtn" style="width:100%;margin-top:18px;padding:13px">設定して始める</button>
+  <p class="error" id="setPasswordError"></p>
+</div></section>
+
+<section id="homeView" class="hidden"></section>
+
+<section id="propertyView" class="hidden">
+  <input id="q" type="search" placeholder="マンション名・住所で検索" autocomplete="off">
+  <div class="filters">
+    <button id="filterAl">オートロックなし</button>
+    <button id="filterWifi">無料Wi-Fiなし</button>
+  </div>
+  <div id="searchResults"></div>
+  <div id="routeBox"></div>
 </section>
 
-<section id="listView">
-<p class="small" id="count"></p>
-<p class="error" id="listError"></p>
-<div id="results"></div>
-<div class="card hidden" id="notifyCard">
-<b>通知設定</b>
-<p class="small" id="notifyStatus"></p>
-<div id="notifyPrefs">
-<label style="display:flex;gap:8px;align-items:center;color:var(--text);font-size:15px"><input type="checkbox" id="prefAppt" style="width:20px;height:20px">アポ通知（前日20時・当日8時）</label>
-<label style="display:flex;gap:8px;align-items:center;color:var(--text);font-size:15px"><input type="checkbox" id="prefStart" style="width:20px;height:20px">稼働開始の通知</label>
-<label style="display:flex;gap:8px;align-items:center;color:var(--text);font-size:15px"><input type="checkbox" id="prefContract" style="width:20px;height:20px">契約の通知</label>
-<label style="display:flex;gap:8px;align-items:center;color:var(--text);font-size:15px"><input type="checkbox" id="prefGoal" style="width:20px;height:20px">目標達成の通知</label>
-</div>
-<button id="notifyOnBtn" class="primary hidden" style="width:100%;margin-top:10px">通知をONにする</button>
-<button id="notifyTestBtn" class="hidden" style="width:100%;margin-top:8px">テスト通知を自分に送る</button>
-<p class="small">iPhoneでは、ホーム画面に追加したアイコンから開いて通知を許可した場合だけ届きます。締め忘れと再訪の通知はありません。</p>
-</div>
-<div class="card">
-<b>データ</b>
-<p class="small" id="dataNote">記録はこの端末に保存されます。CSVで書き出して保管・共有できます。</p>
-<div class="row">
-<button id="exportBtn">CSV書き出し</button>
-<label style="margin:0"><span style="display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--text);font-size:16px">CSV読み込み</span><input id="importFile" type="file" accept=".csv" class="hidden"></label>
-</div>
-</div>
+<section id="detailView" class="hidden"></section>
+<section id="revisitView" class="hidden"></section>
+
+<section id="statsView" class="hidden">
+  <label>期間</label>
+  <select id="statsPeriod">
+    <option value="today">今日</option>
+    <option value="week">今週（月曜から）</option>
+    <option value="month" selected>今月</option>
+    <option value="all">全期間</option>
+  </select>
+  <div id="statsBody"></div>
 </section>
 
-<section id="detailView" class="hidden">
-<button id="backBtn">← 一覧に戻る</button>
-<div class="card" id="detail"></div>
-<div class="card" id="inputCard"></div>
-<div class="card"><b>近くの次候補</b><div id="nearbyBody"></div>
-<p class="small">オートロックなし・無料Wi-Fiなしで、まだ訪問記録がない棟を住所の近さ順に出しています（座標データがないため住所の一致度で判定）。</p></div>
-<div class="card"><b>この棟の記録</b><div class="history" id="history"></div></div>
-</section>
+<section id="goalsView" class="hidden"></section>
+<section id="panelView" class="hidden"></section>
 </main>
-<!-- config.js に Supabase の URL と anon key を入れるとメンバー共有モードになる。
-     空のまま／ファイルが無ければ本人用ローカルモード（data.js + localStorage）で動く。
-     共有モードで公開する時は data.js を公開しないこと（物件データはDB側に置く）。 -->
+
+<div id="drawerWrap" class="hidden">
+  <div id="drawerBg"></div>
+  <div id="drawer">
+    <h2 id="drawerTitle">メニュー</h2>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
 <script src="config.js"></script>
-<script src="data.js"></script>
 <script>
 "use strict";
-// ============================================================
-// 純粋ロジック（DOMなしでもテストできるよう分けてある）
-// ============================================================
-const CODES={1:"不在",2:"インターホンアウト",3:"対面後拒否",4:"主権不在",5:"商談",6:"獲得",7:"再訪"};
-const EXCLUDE=new Set([2,3,6]);
-// 2段階入力の結果 → 旧コード（既存データ・除外判定との互換のため）
-const DETAIL_CODE={
-  "不在":1,"インターホンアウト":2,"未設":2,
-  "拒否":3,"商談（外）":5,"商談（中）":5,"再訪":7,"アポ":7,
-  "契約（即決）":6,"契約（アポ）":6
-};
-function codeForDetail(detail,authority){
-  if(detail==="拒否"&&authority==="副主権")return 4; // 決裁者に会えていないので除外しない
-  return DETAIL_CODE[detail]||7;
-}
-function isExcludeVisit(v){
-  if(v.detail==="未設")return true;
-  if(v.detail==="拒否")return v.authority!=="副主権";
-  return EXCLUDE.has(+v.code);
-}
-function detailOf(v){
-  if(v.detail)return v.detail;
-  const st=String(v.status||"");
-  for(const d of Object.keys(DETAIL_CODE))if(st.includes(d))return d;
-  if(st.includes("契約済"))return "契約済";
-  return {1:"不在",2:"インターホンアウト",3:"拒否",4:"拒否",5:"商談（外）",6:"契約（即決）",7:"再訪"}[+v.code]||"";
-}
-function authorityOf(v){
-  if(v.authority)return v.authority;
-  if(+v.code===4)return "副主権";
-  if([3,5,6,7].includes(+v.code))return "主権";
-  return "";
-}
-// 部屋番号: 1階1号室=101、10階1号室=1001、11階1号室=1101
-function roomNumber(floor,seq){return String(floor*100+seq);}
-function parseRoom(room){
-  const n=parseInt(String(room).replace(/[^0-9]/g,""),10);
-  if(!n||n<101)return null;
-  return {floor:Math.floor(n/100),seq:n%100};
-}
-// 次の号室へ進む。設置済み・除外済み・この回で記録済みの部屋は飛ばす
-function advanceRoom(state,skipSet){
-  let {floor,seq}=state;
-  for(let i=0;i<500;i++){
-    seq++;
-    if(!skipSet.has(roomNumber(floor,seq)))return {floor,seq};
+/* ============================================================
+   ドメイン層（純粋ロジック。DOM・通信に依存しない）
+   ============================================================ */
+const Domain = (() => {
+  const CODES = {1:"不在",2:"インターホンアウト",3:"対面後拒否",4:"主権不在",5:"商談",6:"獲得",7:"再訪"};
+  const DETAIL_CODE = {
+    "不在":1,"インターホンアウト":2,"未設":2,
+    "拒否":3,"商談（外）":5,"商談（中）":5,"再訪":7,"アポ":7,
+    "契約（即決）":6,"契約（アポ）":6
+  };
+  const CONTRACT_DETAILS = ["契約（即決）","契約（アポ）"];
+  const SLOT_ORDER = {"朝":0,"昼":1,"夕方":2,"夜":3};
+
+  function codeForDetail(detail, authority) {
+    if (detail === "拒否" && authority === "副主権") return 4;
+    return DETAIL_CODE[detail] || 7;
   }
-  return {floor,seq};
-}
-function startFloorRoom(floor,skipSet){
-  let seq=1;
-  for(let i=0;i<500&&skipSet.has(roomNumber(floor,seq));i++)seq++;
-  return {floor,seq};
-}
-// 統計に入れてよい回か: 総戸数を入れて締めた回だけ
-function eligibleSessions(sessions){
-  return sessions.filter(s=>s.closed&&+s.totalVisited>0);
-}
-function summarize(sessionList,visitList){
-  const total=sessionList.reduce((a,s)=>a+(+s.totalVisited||0),0);
-  const d={};
-  let face=0,shuken=0,fuku=0,interphone=0,misetsu=0;
-  visitList.forEach(v=>{
-    const det=detailOf(v);d[det]=(d[det]||0)+1;
-    if(det==="インターホンアウト")interphone++;
-    else if(det==="未設")misetsu++;
-    else if(det!=="不在"&&det!=="契約済"){
-      face++;
-      if(authorityOf(v)==="副主権")fuku++;else shuken++;
+  function isContract(v) { return CONTRACT_DETAILS.includes(detailOf(v)); }
+  function isExcludeVisit(v) {
+    if (v.detail === "未設") return true;
+    if (v.detail === "拒否") return v.authority !== "副主権";
+    return [2,3,6].includes(+v.code);
+  }
+  function detailOf(v) {
+    if (v.detail) return v.detail;
+    const st = String(v.status || "");
+    for (const d of Object.keys(DETAIL_CODE)) if (st.includes(d)) return d;
+    if (st.includes("契約済")) return "契約済";
+    return {1:"不在",2:"インターホンアウト",3:"拒否",4:"拒否",5:"商談（外）",6:"契約（即決）",7:"再訪"}[+v.code] || "";
+  }
+  function authorityOf(v) {
+    if (v.authority) return v.authority;
+    if (+v.code === 4) return "副主権";
+    if ([3,5,6,7].includes(+v.code)) return "主権";
+    return "";
+  }
+  /* 既存データのメモ内タグを読み取り時に解釈する（書き込みでは使わない） */
+  function decodeTags(memo) {
+    const out = {memo: String(memo || "")};
+    out.memo = out.memo
+      .replace(/\[S:([^\]]+)\]/, (m,g) => { out.sessionId = g; return ""; })
+      .replace(/\[D:([^\]]+)\]/, (m,g) => { out.detail = g; return ""; })
+      .replace(/\[A:([^\]]+)\]/, (m,g) => { out.authority = g; return ""; })
+      .replace(/\[APPT:(\d{4}-\d{2}-\d{2})\s*([^\]]*)\]/, (m,g,s) => { out.apptDate = g; out.apptSlot = s.trim(); return ""; })
+      .trim();
+    return out;
+  }
+  function roomNumber(floor, seq) { return String(floor * 100 + seq); }
+  function parseRoom(room) {
+    const n = parseInt(String(room).replace(/[^0-9]/g, ""), 10);
+    if (!n || n < 101) return null;
+    return {floor: Math.floor(n / 100), seq: n % 100};
+  }
+  /* 存在しない部屋の注意書き条件（階数条件は入れない） */
+  function roomWarning(totalUnits, seq, sessionRecordCount) {
+    const total = parseInt(totalUnits, 10) || 0;
+    if (!total) return "";
+    if (seq > total) return "号室の下2桁（" + seq + "）が総戸数" + total + "戸を超えています。存在しない部屋の可能性があります。記録しますか？";
+    if (sessionRecordCount + 1 > total) return "この回の記録件数が総戸数" + total + "戸を超えます。記録しますか？";
+    return "";
+  }
+  function advanceRoom(state, skipSet) {
+    let {floor, seq} = state;
+    for (let i = 0; i < 500; i++) {
+      seq++;
+      if (!skipSet.has(roomNumber(floor, seq))) return {floor, seq};
     }
-  });
-  const nonAbsent=visitList.filter(v=>detailOf(v)!=="不在").length;
-  const absent=Math.max(total-nonAbsent,0);
-  const contact=interphone+face;
-  const shodan=(d["商談（外）"]||0)+(d["商談（中）"]||0);
-  const gain=(d["契約（即決）"]||0)+(d["契約（アポ）"]||0);
-  const pct=(n,den)=>den?Math.round(n/den*1000)/10+"%":"-";
-  return {total,absent,interphone,misetsu,face,shuken,fuku,contact,shodan,gain,
-    takunai:d["商談（中）"]||0,detail:d,
-    contactRate:pct(contact,total),faceRate:pct(face,contact),
-    shodanRate:pct(shodan,total),gainRate:pct(gain,total),gainPerContact:pct(gain,contact)};
-}
-const SLOT_ORDER={"朝":0,"昼":1,"夕方":2,"夜":3};
-function apptSortKey(v){
-  return (v.apptDate||"9999-12-31")+"-"+(SLOT_ORDER[v.apptSlot]!=null?SLOT_ORDER[v.apptSlot]:9);
-}
-function commonPrefixLen(a,b){
-  let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i;
-}
-// ---- 通知の文面と送信対象ルール（Edge Function側と揃える） ----
-function apptNotificationText(kind,v){
-  const head=kind==="eve"?"明日のアポがあります。":"今日のアポがあります。";
-  let s=head+(v.building||"")+" "+(v.room||"")+"号室";
-  if(v.apptSlot)s+="、"+v.apptSlot;
-  if(v.memo)s+="（"+v.memo+"）";
-  return s;
-}
-function startNotificationText(memberName,building){
-  return memberName+"さんが"+building+"で稼働開始しました";
-}
-function contractNotificationText(memberName,building,room){
-  return memberName+"さんが契約を取りました（"+building+" "+room+"号室）";
-}
-function goalNotificationText(memberName,goal){
-  return memberName+"さんが今月の契約目標"+goal+"件を達成しました";
-}
-// 受け取る範囲: admin=管理者だけ / all=全員 / none=送らない。実行した本人には送らない
-function scopeTargets(members,scope,actorId){
-  if(scope==="none")return [];
-  return members.filter(m=>m.active!==false&&String(m.id)!==String(actorId)
-    &&(scope==="all"||m.role==="admin"));
-}
-// 目標達成は本人以外の全員
-function goalTargets(members,actorId){
-  return members.filter(m=>m.active!==false&&String(m.id)!==String(actorId));
-}
-if(typeof module!=="undefined"&&module.exports){
-  module.exports={CODES,DETAIL_CODE,codeForDetail,isExcludeVisit,detailOf,authorityOf,
-    roomNumber,parseRoom,advanceRoom,startFloorRoom,eligibleSessions,summarize,apptSortKey,commonPrefixLen,
-    apptNotificationText,startNotificationText,contractNotificationText,goalNotificationText,scopeTargets,goalTargets};
-}
-// ============================================================
-// ここから画面・通信（ブラウザでのみ実行）
-// ============================================================
-if(typeof document!=="undefined"){
-const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CONFIG=(typeof SUPABASE_CONFIG!=="undefined"&&SUPABASE_CONFIG)||{};
-const SB_URL=String(CONFIG.url||"").replace(/\/+$/,"");
-const SB_KEY=String(CONFIG.anonKey||"");
-const SHARED=!!(SB_URL&&SB_KEY);
-const LOCAL_BUILDINGS=(typeof BUILDINGS!=="undefined"&&Array.isArray(BUILDINGS))?BUILDINGS:[];
-const LOCAL_SEED=(typeof SEED_VISITS!=="undefined"&&Array.isArray(SEED_VISITS))?SEED_VISITS:[];
-const PRESENCE_EXPIRE_MS=60*60*1000;
-
-let buildings=SHARED?[]:LOCAL_BUILDINGS;
-let visits=[],sessions=[],presenceRows=[],members=[];
-let session=null,profile=null,current=null,undoStack=[];
-const DEFAULT_NOTIFY={startScope:"admin",contractScope:"admin"};
-let settings={presenceVisibility:"admin",goals:{},notifications:Object.assign({},DEFAULT_NOTIFY)};
-let notifyPrefs={appt:true,start:true,contract:true,goal:true};
-let pushState="unknown"; // unknown / unsupported / needs-home / needs-permission / denied / on / no-key
-let dbReady=!SHARED; // 追加SQL（sessions等）が使えるか
-let offline=false;
-let activeSession=null; // {id,buildingId,building,member,memberId,startedAt,floor,seq,stage,authority,apptSlot}
-let queue=[]; // オフライン同期待ちの visit payload
-try{queue=JSON.parse(localStorage.getItem("hohan_queue")||"[]");}catch(e){queue=[];}
-
-function saveQueue(){try{localStorage.setItem("hohan_queue",JSON.stringify(queue));}catch(e){}renderQueueBadge();}
-function renderQueueBadge(){
-  const b=$("queueBadge");
-  b.classList.toggle("hidden",queue.length===0);
-  b.textContent=queue.length?("同期待ち "+queue.length+"件"):"";
-  $("syncBtn").classList.toggle("hidden",!(SHARED&&queue.length));
-}
-function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function newId(){return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
-function myName(){return SHARED?(profile?profile.name:""):($("member").value.trim()||"山口");}
-function myId(){return SHARED&&session&&session.user?session.user.id:null;}
-function isAdmin(){return !SHARED||(profile&&profile.role==="admin");}
-
-if(!SHARED){
-  visits=JSON.parse(localStorage.getItem("hohan_visits")||"null");
-  if(!visits){visits=LOCAL_SEED.slice();saveLocal();}
-  try{sessions=JSON.parse(localStorage.getItem("hohan_sessions")||"[]");}catch(e){sessions=[];}
-  try{settings=Object.assign(settings,JSON.parse(localStorage.getItem("hohan_settings")||"{}"));}catch(e){}
-}
-function saveLocal(){
-  if(SHARED)return;
-  try{
-    localStorage.setItem("hohan_visits",JSON.stringify(visits));
-    localStorage.setItem("hohan_sessions",JSON.stringify(sessions));
-    localStorage.setItem("hohan_settings",JSON.stringify(settings));
-  }catch(e){}
-}
-$("member").value=localStorage.getItem("hohan_member")||"山口";
-$("member").onchange=e=>localStorage.setItem("hohan_member",e.target.value);
-if(SHARED){
-  $("modeBadge").textContent="メンバー共有モード";
-  $("member").disabled=true;
-  $("dataNote").textContent="記録は共有データベースに保存され、メンバー全員に反映されます。電波が悪い所では端末に貯めて、オンラインに戻ったら自動で同期します。CSV書き出しはバックアップ用です。";
-}
-
-// ---- Supabase REST / Auth（fetchのみ、CDN不使用） ----
-async function sbFetch(path,opts){
-  opts=opts||{};
-  const headers=Object.assign({"apikey":SB_KEY,"Content-Type":"application/json"},opts.headers||{});
-  if(session&&session.access_token)headers["Authorization"]="Bearer "+session.access_token;
-  let res=await fetch(SB_URL+path,Object.assign({},opts,{headers}));
-  if(res.status===401&&session&&session.refresh_token&&!opts._retried){
-    if(await refreshSession())return sbFetch(path,Object.assign({},opts,{_retried:true}));
+    return {floor, seq};
   }
-  return res;
-}
-async function sbJson(path,opts){
-  const res=await sbFetch(path,opts);
-  const text=await res.text();
-  let data=null;try{data=text?JSON.parse(text):null;}catch(e){}
-  if(!res.ok){
-    const msg=(data&&(data.message||data.msg||data.error_description||data.error))||text||("HTTP "+res.status);
-    const err=new Error(msg);err.status=res.status;throw err;
+  function startFloorRoom(floor, skipSet) {
+    let seq = 1;
+    for (let i = 0; i < 500 && skipSet.has(roomNumber(floor, seq)); i++) seq++;
+    return {floor, seq};
   }
-  return data;
-}
-async function refreshSession(){
-  try{
-    const res=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{
-      method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
-      body:JSON.stringify({refresh_token:session.refresh_token})});
-    if(!res.ok)return false;
-    session=await res.json();
-    localStorage.setItem("hohan_session",JSON.stringify(session));
-    return true;
-  }catch(e){return false;}
-}
-async function login(email,password){
-  const res=await fetch(SB_URL+"/auth/v1/token?grant_type=password",{
-    method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
-    body:JSON.stringify({email,password})});
-  const data=await res.json().catch(()=>null);
-  if(!res.ok)throw new Error((data&&(data.error_description||data.msg||data.message))||"ログインに失敗しました");
-  session=data;localStorage.setItem("hohan_session",JSON.stringify(session));
-}
-async function logout(){
-  try{await sbFetch("/auth/v1/logout",{method:"POST"});}catch(e){}
-  session=null;profile=null;buildings=[];visits=[];sessions=[];presenceRows=[];
-  localStorage.removeItem("hohan_session");
-  showLogin("");
-}
-async function fetchAll(table,query){
-  const out=[];const page=1000;
-  for(let from=0;;from+=page){
-    const res=await sbFetch("/rest/v1/"+table+"?"+query,{headers:{"Range-Unit":"items","Range":from+"-"+(from+page-1)}});
-    const text=await res.text();
-    let data=null;try{data=text?JSON.parse(text):null;}catch(e){}
-    if(!res.ok)throw new Error((data&&(data.message||data.msg))||text||("HTTP "+res.status));
-    if(!Array.isArray(data)||data.length===0)break;
-    out.push.apply(out,data);
-    if(data.length<page)break;
+  function eligibleSessions(sessions) {
+    return sessions.filter(s => s.closed && +s.totalVisited > 0);
   }
-  return out;
-}
-function mapBuilding(r){
-  return {id:r.id,name:r.name,addr:r.address||"",total:r.total_units,applied:r.applied,
-    al:r.auto_lock||"",wifi:r.free_wifi||"",intro:r.introduced||"",
-    installed:Array.isArray(r.installed_rooms)?r.installed_rooms:[]};
-}
-// 追加SQL未実行でも記録が落ちないよう、詳細情報は memo 末尾のタグにも埋める
-function encodeTags(v){
-  const tags=[];
-  if(v.sessionId)tags.push("[S:"+v.sessionId+"]");
-  if(v.detail)tags.push("[D:"+v.detail+"]");
-  if(v.authority)tags.push("[A:"+v.authority+"]");
-  if(v.apptDate)tags.push("[APPT:"+v.apptDate+" "+(v.apptSlot||"")+"]");
-  return tags.join("");
-}
-function decodeTags(memo){
-  const out={memo:String(memo||"")};
-  out.memo=out.memo.replace(/\[S:([^\]]+)\]/,(m,g)=>{out.sessionId=g;return "";})
-    .replace(/\[D:([^\]]+)\]/,(m,g)=>{out.detail=g;return "";})
-    .replace(/\[A:([^\]]+)\]/,(m,g)=>{out.authority=g;return "";})
-    .replace(/\[APPT:(\d{4}-\d{2}-\d{2})\s*([^\]]*)\]/,(m,g,s)=>{out.apptDate=g;out.apptSlot=s.trim();return "";})
-    .trim();
-  return out;
-}
-function mapVisit(r){
-  const dec=decodeTags(r.memo||"");
-  return {id:r.id,clientId:r.client_id||null,buildingId:r.building_id,building:r.building_name,
-    room:r.room,code:r.code,status:r.status||CODES[r.code]||"",
-    detail:r.detail||dec.detail||"",authority:r.authority||dec.authority||"",
-    apptDate:r.appt_date||dec.apptDate||"",apptSlot:r.appt_slot||dec.apptSlot||"",
-    sessionId:r.session_id||dec.sessionId||null,
-    memo:dec.memo,date:r.visited_on||"",member:r.member_name||"",memberId:r.member_id||null,
-    createdAt:r.created_at||""};
-}
-function mapSession(r){
-  return {id:r.id,memberId:r.member_id,member:r.member_name||"",buildingId:r.building_id,
-    building:r.building_name||"",startedAt:r.started_at,endedAt:r.ended_at,
-    totalVisited:r.total_visited,closed:!!r.closed};
-}
-async function loadShared(){
-  $("count").textContent="読み込み中…";
-  const rows=await sbJson("/rest/v1/members?id=eq."+encodeURIComponent(session.user.id)+"&select=*");
-  profile=rows&&rows[0];
-  if(!profile||!profile.active){
-    throw new Error("このアカウントはメンバー登録が完了していません。管理者に、membersテーブルへの登録を頼んでください。あなたのUUID: "+session.user.id);
+  function pct(n, den) { return den ? Math.round(n / den * 1000) / 10 + "%" : "-"; }
+  function summarize(sessionList, visitList) {
+    const total = sessionList.reduce((a,s) => a + (+s.totalVisited || 0), 0);
+    const d = {};
+    let face = 0, shuken = 0, fuku = 0, interphone = 0, misetsu = 0;
+    visitList.forEach(v => {
+      const det = detailOf(v); d[det] = (d[det] || 0) + 1;
+      if (det === "インターホンアウト") interphone++;
+      else if (det === "未設") misetsu++;
+      else if (det !== "不在" && det !== "契約済") {
+        face++;
+        if (authorityOf(v) === "副主権") fuku++; else shuken++;
+      }
+    });
+    const nonAbsent = visitList.filter(v => detailOf(v) !== "不在").length;
+    const absent = Math.max(total - nonAbsent, 0);
+    const contact = interphone + face;
+    const shodan = (d["商談（外）"] || 0) + (d["商談（中）"] || 0);
+    const gain = (d["契約（即決）"] || 0) + (d["契約（アポ）"] || 0);
+    return {total, absent, interphone, misetsu, face, shuken, fuku, contact, shodan, gain,
+      takunai: d["商談（中）"] || 0, detail: d,
+      contactRate: pct(contact, total), faceRate: pct(face, contact),
+      shodanRate: pct(shodan, total), gainRate: pct(gain, total),
+      gainPerContact: pct(gain, contact),
+      visitsPerContract: gain ? Math.round(total / gain * 10) / 10 : null};
   }
-  $("member").value=profile.name||"";
-  $("loginInfo").textContent=profile.name+" さん";
-  const [bRows,vRows]=await Promise.all([
-    fetchAll("buildings","select=*&order=name.asc"),
-    fetchAll("visits","select=*&order=created_at.asc,id.asc")
-  ]);
-  buildings=bRows.map(mapBuilding);
-  visits=vRows.map(mapVisit);
-  // 追加テーブルは未作成でもアプリが止まらないよう個別に読む
-  dbReady=true;
-  try{
-    const sRows=await fetchAll("sessions","select=*&order=started_at.asc");
-    sessions=sRows.map(mapSession);
-  }catch(e){dbReady=false;sessions=loadLocalSessions();}
-  try{
-    presenceRows=await sbJson("/rest/v1/presence?select=*");
-  }catch(e){dbReady=false;presenceRows=[];}
-  try{
-    const st=await sbJson("/rest/v1/app_settings?key=eq.app&select=value");
-    if(st&&st[0]&&st[0].value)settings=Object.assign({presenceVisibility:"admin",goals:{}},st[0].value);
-    settings.notifications=Object.assign({},DEFAULT_NOTIFY,(st[0].value||{}).notifications||{});
-  }catch(e){dbReady=false;}
-  try{
-    const pr=await sbJson("/rest/v1/notification_prefs?member_id=eq."+encodeURIComponent(session.user.id)+"&select=*");
-    if(pr&&pr[0])notifyPrefs={appt:pr[0].appt!==false,start:pr[0].start!==false,contract:pr[0].contract!==false,goal:pr[0].goal!==false};
-  }catch(e){/* 通知用テーブル未作成でも本体は動く */}
-  members=profile.role==="admin"?await sbJson("/rest/v1/members?select=*&order=created_at.asc"):[profile];
-  offline=false;
-  mergeQueueIntoVisits();
-  cacheSnapshot();
-  updateDbNotice();
-}
-function mergeQueueIntoVisits(){
-  // 再読み込みで同期待ちの記録が画面から消えないよう、キュー分を仮表示に戻す
-  queue.forEach(payload=>{
-    if(visits.some(v=>v.clientId===payload.client_id))return;
-    const dec=decodeTags(payload.memo||"");
-    visits.push({id:null,clientId:payload.client_id,buildingId:payload.building_id,
-      building:payload.building_name,room:payload.room,code:payload.code,
-      status:payload.status,detail:payload.detail||dec.detail||"",
-      authority:payload.authority||dec.authority||"",
-      apptDate:payload.appt_date||dec.apptDate||"",apptSlot:payload.appt_slot||dec.apptSlot||"",
-      sessionId:payload.session_id||dec.sessionId||null,memo:dec.memo,
-      date:payload.visited_on||"",member:payload.member_name||"",memberId:payload.member_id||null,
-      createdAt:"",pending:true});
-  });
-}
-function loadLocalSessions(){
-  try{return JSON.parse(localStorage.getItem("hohan_sessions_local")||"[]");}catch(e){return [];}
-}
-function saveLocalSessions(){
-  try{localStorage.setItem("hohan_sessions_local",JSON.stringify(sessions));}catch(e){}
-}
-function cacheSnapshot(){
-  try{
-    localStorage.setItem("hohan_cache",JSON.stringify({buildings,visits,sessions,profile,members,settings,presenceRows}));
-  }catch(e){/* 容量不足なら諦める */}
-}
-function restoreCache(){
-  try{
-    const c=JSON.parse(localStorage.getItem("hohan_cache")||"null");
-    if(!c||!c.buildings||!c.buildings.length)return false;
-    buildings=c.buildings;visits=c.visits||[];sessions=c.sessions||[];
-    profile=c.profile;members=c.members||[];settings=c.settings||settings;presenceRows=c.presenceRows||[];
-    if(profile)$("member").value=profile.name||"";
-    return true;
-  }catch(e){return false;}
-}
-function updateDbNotice(){
-  const n=$("dbNotice");
-  if(SHARED&&!dbReady){
-    n.classList.remove("hidden");
-    n.textContent="追加SQLがまだ実行されていません。記録はできますが、稼働中表示・設定・目標の共有は止まっています。SupabaseのSQL Editorで supabase_schema.sql の「2026-12-27 追加分」から下を実行してください。";
-  }else if(offline){
-    n.classList.remove("hidden");
-    n.textContent="オフラインのため、端末に保存したデータで表示しています。記録は同期待ちに入り、オンラインに戻ったら自動で送られます。";
-  }else{
-    n.classList.add("hidden");
+  /* キャンセル率: キャンセル ÷（契約中＋キャンセル）。状態未記録の契約は母数に入れない */
+  function cancelRate(visitList) {
+    const contracts = visitList.filter(v => isContract(v) && (v.contractStatus === "active" || v.contractStatus === "cancelled"));
+    const cancelled = contracts.filter(v => v.contractStatus === "cancelled").length;
+    return {contracts: contracts.length, cancelled,
+      rate: contracts.length ? Math.round(cancelled / contracts.length * 1000) / 10 : null};
   }
-}
-function showLogin(msg){
-  $("setPasswordView").classList.add("hidden");
-  $("loginView").classList.remove("hidden");
-  $("listView").classList.add("hidden");
-  $("detailView").classList.add("hidden");
-  $("searchRow").classList.add("hidden");
-  $("tabs").classList.add("hidden");
-  ["statsView","adminView","presenceView","revisitView"].forEach(id=>$(id).classList.add("hidden"));
-  $("reloadBtn").classList.add("hidden");
-  $("logoutBtn").classList.add("hidden");
-  $("loginInfo").textContent="";
-  $("notifyBanner").classList.add("hidden");
-  $("loginError").textContent=msg||"";
-}
-function presenceTabVisible(){
-  if(isAdmin())return true;
-  return settings.presenceVisibility==="all";
-}
-function showApp(){
-  $("setPasswordView").classList.add("hidden");
-  $("loginView").classList.add("hidden");
-  $("listView").classList.remove("hidden");
-  $("tabs").classList.remove("hidden");
-  $("adminTab").classList.toggle("hidden",!isAdmin()||!SHARED);
-  $("presenceTab").classList.toggle("hidden",!presenceTabVisible());
-  $("searchRow").classList.remove("hidden");
-  if(SHARED){$("reloadBtn").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");}
-  renderQueueBadge();updateDbNotice();
-  renderNotifyUI();
-  renderList();
-  if(current)renderDetail();
-}
-async function enterShared(){
-  try{
-    await loadShared();
-    showApp();
-    syncQueue();
-  }catch(e){
-    if(restoreCache()){
-      offline=true;showApp();updateDbNotice();
-    }else{
-      showLogin("読み込みに失敗しました: "+e.message);
-      $("logoutBtn").classList.remove("hidden");
+  /* 訪問数目標は獲得率から導く。データがなければ null（画面では∞） */
+  function derivedVisitGoal(monthlyContractGoal, visitsPerContract) {
+    if (!monthlyContractGoal || !visitsPerContract) return null;
+    return Math.ceil(monthlyContractGoal * visitsPerContract);
+  }
+  function apptSortKey(v) {
+    return (v.apptDate || "9999-12-31") + "-" + (SLOT_ORDER[v.apptSlot] != null ? SLOT_ORDER[v.apptSlot] : 9);
+  }
+  function isApptOverdue(v, today) {
+    return detailOf(v) === "アポ" && !!v.apptDate && v.apptDate < today;
+  }
+  function commonPrefixLen(a, b) {
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i;
+  }
+  /* ルート確定前の集計 */
+  function routeSummary(buildings, targetOf) {
+    return {
+      count: buildings.length,
+      target: buildings.reduce((a,b) => a + targetOf(b), 0),
+      autoLock: buildings.filter(b => b.al === "あり").length,
+      freeWifi: buildings.filter(b => b.wifi === "あり").length,
+      addresses: buildings.map(b => b.addr || "")
+    };
+  }
+  /* 記録間隔チェック: 1分あたりの最大件数と、10秒未満の間隔の回数 */
+  function intervalCheck(timestamps) {
+    const ts = timestamps.map(t => new Date(t).getTime()).filter(t => !isNaN(t)).sort((a,b) => a - b);
+    let fast = 0, maxPerMinute = 0;
+    for (let i = 0; i < ts.length; i++) {
+      if (i > 0 && ts[i] - ts[i-1] < 10000) fast++;
+      let j = i;
+      while (j < ts.length && ts[j] - ts[i] < 60000) j++;
+      if (j - i > maxPerMinute) maxPerMinute = j - i;
     }
+    return {count: ts.length, fast, maxPerMinute, suspicious: maxPerMinute >= 20};
   }
-}
-$("loginBtn").onclick=async()=>{
-  $("loginBtn").disabled=true;$("loginError").textContent="";
-  try{
-    await login($("loginEmail").value.trim(),$("loginPassword").value);
-    $("loginPassword").value="";
-    await enterShared();
-  }catch(e){$("loginError").textContent=e.message;}
-  finally{$("loginBtn").disabled=false;}
-};
-$("logoutBtn").onclick=logout;
-$("reloadBtn").onclick=async()=>{
-  $("reloadBtn").disabled=true;
-  try{await loadShared();showApp();await syncQueue();}
-  catch(e){$("listError").textContent="更新に失敗しました: "+e.message;}
-  finally{$("reloadBtn").disabled=false;}
-};
-$("syncBtn").onclick=()=>syncQueue();
-window.addEventListener("online",()=>{offline=false;updateDbNotice();syncQueue();flushNotifyQueue();});
-window.addEventListener("offline",()=>{offline=true;updateDbNotice();});
+  /* 通知文面（Edge Function smooth-service 側と揃える） */
+  function apptNotificationText(kind, v) {
+    const head = kind === "eve" ? "明日のアポがあります。" : "今日のアポがあります。";
+    let s = head + (v.building || "") + " " + (v.room || "") + "号室";
+    if (v.apptSlot) s += "、" + v.apptSlot;
+    if (v.memo) s += "（" + v.memo + "）";
+    return s;
+  }
+  function startNotificationText(memberName, building) {
+    return memberName + "さんが" + building + "で稼働開始しました";
+  }
+  function contractNotificationText(memberName, building, room) {
+    return memberName + "さんが契約を取りました（" + building + " " + room + "号室）";
+  }
+  function goalNotificationText(memberName, goal) {
+    return memberName + "さんが今月の契約目標" + goal + "件を達成しました";
+  }
+  function scopeTargets(members, scope, actorId) {
+    if (scope === "none") return [];
+    return members.filter(m => m.active !== false && String(m.id) !== String(actorId)
+      && (scope === "all" || m.role === "admin"));
+  }
+  function goalTargets(members, actorId) {
+    return members.filter(m => m.active !== false && String(m.id) !== String(actorId));
+  }
+  return {CODES, DETAIL_CODE, CONTRACT_DETAILS, SLOT_ORDER, codeForDetail, isContract,
+    isExcludeVisit, detailOf, authorityOf, decodeTags, roomNumber, parseRoom, roomWarning,
+    advanceRoom, startFloorRoom, eligibleSessions, pct, summarize, cancelRate,
+    derivedVisitGoal, apptSortKey, isApptOverdue, commonPrefixLen, routeSummary,
+    intervalCheck, apptNotificationText, startNotificationText, contractNotificationText,
+    goalNotificationText, scopeTargets, goalTargets};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Domain;
+</script>
+<script>
+"use strict";
+/* ============================================================
+   データ層（Supabase REST / Auth / 通知。画面からは直接触らない）
+   ============================================================ */
+const Api = (() => {
+  const CONFIG = (typeof SUPABASE_CONFIG !== "undefined" && SUPABASE_CONFIG) || {};
+  const url = String(CONFIG.url || "").replace(/\/+$/, "");
+  const key = String(CONFIG.anonKey || "");
+  const vapidPublicKey = String(CONFIG.vapidPublicKey || "");
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem("hohan_session") || "null"); } catch (e) { session = null; }
 
-// ---- 共通表示ロジック ----
-function norm(s){return String(s||"").toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\s/g,"");}
-function buildingVisits(b){return visits.filter(v=>v.buildingId===b.id||norm(v.building)===norm(b.name));}
-function roomState(b){
-  const m=new Map();
-  (b.installed||[]).forEach(r=>m.set(String(r),{room:String(r),code:6,detail:"設置先",exclude:true}));
-  buildingVisits(b).forEach(v=>{
-    m.set(String(v.room),{room:String(v.room),code:+v.code,detail:detailOf(v),exclude:isExcludeVisit(v),
-      memo:v.memo,date:v.date,member:v.member,apptDate:v.apptDate,apptSlot:v.apptSlot});
-  });
-  return [...m.values()].sort((a,b)=>(parseInt(a.room)||99999)-(parseInt(b.room)||99999));
-}
-function skipSetFor(b){
-  const s=new Set();
-  (b.installed||[]).forEach(r=>s.add(String(parseInt(r,10)||r)));
-  roomState(b).forEach(r=>{if(r.exclude)s.add(String(parseInt(r.room,10)||r.room));});
-  if(activeSession&&activeSession.buildingId===b.id){
-    visits.filter(v=>v.sessionId===activeSession.id).forEach(v=>s.add(String(parseInt(v.room,10)||v.room)));
+  function saveSession(s) {
+    session = s;
+    if (s) localStorage.setItem("hohan_session", JSON.stringify(s));
+    else localStorage.removeItem("hohan_session");
   }
-  return s;
-}
-function renderList(){
-  const q=norm($("q").value);
-  const list=buildings.filter(b=>!q||norm(b.name).includes(q)||norm(b.addr).includes(q));
-  $("count").textContent=q?`${list.length}棟（先頭50棟を表示）`:`全${buildings.length}棟。マンション名か住所で検索してください。`;
-  $("results").innerHTML=list.slice(0,50).map(b=>{
-    const rooms=roomState(b),ex=rooms.filter(r=>r.exclude).length;
-    const total=parseInt(b.total)||0;
-    return `<button class="building" data-id="${esc(b.id)}"><div class="name">${esc(b.name)}</div><div class="sub">${esc(b.addr)}<br>${esc(b.total==null?"-":b.total)}戸・申込${esc(b.applied||0)}・導入${esc(b.intro||"-")}</div><div class="badges"><span class="badge">オートロック ${esc(b.al||"未確認")}</span><span class="badge">無料Wi-Fi ${esc(b.wifi||"未確認")}</span><span class="badge red">除外 ${ex}部屋</span>${total?`<span class="badge green">対象 約${Math.max(total-ex,0)}戸</span>`:""}</div></button>`;
-  }).join("");
-  document.querySelectorAll(".building").forEach(el=>el.onclick=()=>openBuilding(el.dataset.id));
-}
-function openBuilding(id){
-  const next=buildings.find(b=>String(b.id)===String(id));
-  if(!next)return;
-  // 締め忘れ防止: 締めていない回があるまま別の棟へ行こうとしたら確認
-  if(activeSession&&activeSession.buildingId!==next.id){
-    const cnt=visits.filter(v=>v.sessionId===activeSession.id).length;
-    if(confirm(`「${activeSession.building}」の回が締まっていません（記録${cnt}件）。\nOK＝総戸数${cnt}で締めてから移動／キャンセル＝締めずに移動（この回は統計に入りません）`)){
-      closeSession(cnt,true);
-    }else{
+  async function refresh() {
+    try {
+      const res = await fetch(url + "/auth/v1/token?grant_type=refresh_token", {
+        method: "POST", headers: {"apikey": key, "Content-Type": "application/json"},
+        body: JSON.stringify({refresh_token: session.refresh_token})});
+      if (!res.ok) return false;
+      saveSession(await res.json());
+      return true;
+    } catch (e) { return false; }
+  }
+  async function request(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({"apikey": key, "Content-Type": "application/json"}, opts.headers || {});
+    if (session && session.access_token) headers["Authorization"] = "Bearer " + session.access_token;
+    let res = await fetch(url + path, Object.assign({}, opts, {headers}));
+    if (res.status === 401 && session && session.refresh_token && !opts._retried) {
+      if (await refresh()) return request(path, Object.assign({}, opts, {_retried: true}));
+    }
+    return res;
+  }
+  async function json(path, opts) {
+    const res = await request(path, opts);
+    const text = await res.text();
+    let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) {
+      const msg = (data && (data.message || data.msg || data.error_description || data.error)) || text || ("HTTP " + res.status);
+      const err = new Error(msg); err.status = res.status; throw err;
+    }
+    return data;
+  }
+  async function fetchAll(table, query) {
+    const out = []; const page = 1000;
+    for (let from = 0; ; from += page) {
+      const rows = await json("/rest/v1/" + table + "?" + query,
+        {headers: {"Range-Unit": "items", "Range": from + "-" + (from + page - 1)}});
+      if (!Array.isArray(rows) || rows.length === 0) break;
+      out.push.apply(out, rows);
+      if (rows.length < page) break;
+    }
+    return out;
+  }
+  /* 追加テーブルが未作成でも本体が止まらないよう、失敗時は空で返す */
+  async function fetchOptional(table, query) {
+    try { return await fetchAll(table, query); } catch (e) { return null; }
+  }
+  async function login(email, password) {
+    const res = await fetch(url + "/auth/v1/token?grant_type=password", {
+      method: "POST", headers: {"apikey": key, "Content-Type": "application/json"},
+      body: JSON.stringify({email, password})});
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error((data && (data.error_description || data.msg || data.message)) || "ログインに失敗しました");
+    saveSession(data);
+  }
+  async function logout() {
+    try { await request("/auth/v1/logout", {method: "POST"}); } catch (e) {}
+    saveSession(null);
+  }
+  /* 通知の呼び出し先は運用中の smooth-service のまま */
+  function notify(payload) {
+    return json("/functions/v1/smooth-service", {method: "POST", body: JSON.stringify(payload)});
+  }
+  return {url, key, vapidPublicKey, json, fetchAll, fetchOptional, login, logout, notify,
+    get session() { return session; }, saveSession};
+})();
+
+/* ============================================================
+   状態層（データの保持と書き換えの窓口。画面はここ経由で読む）
+   ============================================================ */
+const Store = (() => {
+  const D = Domain;
+  const state = {
+    profile: null, members: [], buildings: [], visits: [], sessions: [],
+    presence: [], settings: {presenceVisibility: "admin", goals: {}, notifications: {startScope: "admin", contractScope: "admin"}},
+    notifyPrefs: {appt: true, start: true, contract: true, goal: true},
+    routes: [], routeBuildings: [], goals: [], notes: {}, revivals: [],
+    audit: [], v2Ready: true, offline: false,
+    activeSession: null, undoStack: [], queue: [], notifyQueue: []
+  };
+  try { state.queue = JSON.parse(localStorage.getItem("hohan_queue") || "[]"); } catch (e) { state.queue = []; }
+  try { state.notifyQueue = JSON.parse(localStorage.getItem("hohan_notify_queue") || "[]"); } catch (e) { state.notifyQueue = []; }
+
+  const buildingById = new Map();
+  const visitsByBuilding = new Map();
+  function rebuildIndex() {
+    buildingById.clear(); visitsByBuilding.clear();
+    state.buildings.forEach(b => buildingById.set(String(b.id), b));
+    state.visits.forEach(v => {
+      const k = String(v.buildingId || "");
+      if (!visitsByBuilding.has(k)) visitsByBuilding.set(k, []);
+      visitsByBuilding.get(k).push(v);
+    });
+  }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function newId() { return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10); }
+  function myId() { return Api.session && Api.session.user ? Api.session.user.id : null; }
+  function myName() { return state.profile ? state.profile.name : ""; }
+  function isAdmin() { return !!(state.profile && state.profile.role === "admin"); }
+  function norm(s) {
+    return String(s || "").toLowerCase()
+      .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\s/g, "");
+  }
+
+  /* ---- 行の変換（タグ付き旧データは読み取り時に解釈） ---- */
+  function mapBuilding(r) {
+    return {id: r.id, name: r.name, addr: r.address || "", total: r.total_units,
+      applied: r.applied, al: r.auto_lock || "", wifi: r.free_wifi || "",
+      intro: r.introduced || "", installed: Array.isArray(r.installed_rooms) ? r.installed_rooms : []};
+  }
+  function mapVisit(r) {
+    const dec = D.decodeTags(r.memo || "");
+    return {id: r.id, clientId: r.client_id || null, buildingId: r.building_id,
+      building: r.building_name, room: r.room, code: r.code,
+      status: r.status || D.CODES[r.code] || "",
+      detail: r.detail || dec.detail || "", authority: r.authority || dec.authority || "",
+      apptDate: r.appt_date || dec.apptDate || "", apptSlot: r.appt_slot || dec.apptSlot || "",
+      sessionId: r.session_id || dec.sessionId || null,
+      contractStatus: r.contract_status || "", apptOutcome: r.appt_outcome || "",
+      memo: dec.memo, date: r.visited_on || "", member: r.member_name || "",
+      memberId: r.member_id || null, createdAt: r.created_at || ""};
+  }
+  function mapSession(r) {
+    return {id: r.id, memberId: r.member_id, member: r.member_name || "",
+      buildingId: r.building_id, building: r.building_name || "",
+      startedAt: r.started_at, endedAt: r.ended_at,
+      totalVisited: r.total_visited, closed: !!r.closed};
+  }
+  function visitPayload(v) {
+    /* 専用カラムだけに書く。メモ内タグは使わない */
+    return {visited_on: v.date || null, member_id: myId(), member_name: v.member,
+      building_id: buildingById.has(String(v.buildingId)) ? v.buildingId : null,
+      building_name: v.building, room: v.room, code: v.code, status: v.detail || v.status,
+      detail: v.detail || "", authority: v.authority || "",
+      appt_date: v.apptDate || null, appt_slot: v.apptSlot || "",
+      session_id: v.sessionId || null, client_id: v.clientId || null,
+      contract_status: v.contractStatus || "", appt_outcome: v.apptOutcome || "",
+      memo: v.memo || ""};
+  }
+
+  async function load() {
+    const rows = await Api.json("/rest/v1/members?id=eq." + encodeURIComponent(Api.session.user.id) + "&select=*");
+    state.profile = rows && rows[0];
+    if (!state.profile || !state.profile.active) {
+      throw new Error("このアカウントはメンバー登録が完了していません。管理者に登録を頼んでください。あなたのUUID: " + Api.session.user.id);
+    }
+    const [bRows, vRows, sRows, pRows, stRows, prefRows,
+           routeRows, rbRows, goalRows, noteRows, revivalRows] = await Promise.all([
+      Api.fetchAll("buildings", "select=*&order=name.asc"),
+      Api.fetchAll("visits", "select=*&order=created_at.asc,id.asc"),
+      Api.fetchOptional("sessions", "select=*&order=started_at.asc"),
+      Api.fetchOptional("presence", "select=*"),
+      Api.fetchOptional("app_settings", "key=eq.app&select=value"),
+      Api.fetchOptional("notification_prefs", "member_id=eq." + encodeURIComponent(myId()) + "&select=*"),
+      Api.fetchOptional("routes", "select=*&order=route_date.desc,created_at.desc"),
+      Api.fetchOptional("route_buildings", "select=*&order=sort_order.asc"),
+      Api.fetchOptional("member_goals", "select=*"),
+      Api.fetchOptional("building_notes", "select=*"),
+      Api.fetchOptional("exclusion_revivals", "select=*")
+    ]);
+    state.buildings = bRows.map(mapBuilding);
+    state.visits = vRows.map(mapVisit);
+    state.sessions = (sRows || []).map(mapSession);
+    state.presence = pRows || [];
+    if (stRows && stRows[0] && stRows[0].value) {
+      state.settings = Object.assign({presenceVisibility: "admin", goals: {}}, stRows[0].value);
+      state.settings.notifications = Object.assign({startScope: "admin", contractScope: "admin"},
+        (stRows[0].value || {}).notifications || {});
+    }
+    if (prefRows && prefRows[0]) {
+      state.notifyPrefs = {appt: prefRows[0].appt !== false, start: prefRows[0].start !== false,
+        contract: prefRows[0].contract !== false, goal: prefRows[0].goal !== false};
+    }
+    state.routes = routeRows || [];
+    state.routeBuildings = rbRows || [];
+    state.goals = goalRows || [];
+    state.notes = {};
+    (noteRows || []).forEach(n => { state.notes[String(n.building_id)] = n; });
+    state.revivals = revivalRows || [];
+    state.v2Ready = routeRows !== null && goalRows !== null;
+    state.members = isAdmin()
+      ? await Api.json("/rest/v1/members?select=*&order=created_at.asc")
+      : [state.profile];
+    state.offline = false;
+    mergeQueue();
+    rebuildIndex();
+    cacheSnapshot();
+  }
+  function mergeQueue() {
+    state.queue.forEach(p => {
+      if (state.visits.some(v => v.clientId === p.client_id)) return;
+      const dec = D.decodeTags(p.memo || "");
+      state.visits.push({id: null, clientId: p.client_id, buildingId: p.building_id,
+        building: p.building_name, room: p.room, code: p.code, status: p.status,
+        detail: p.detail || dec.detail || "", authority: p.authority || dec.authority || "",
+        apptDate: p.appt_date || dec.apptDate || "", apptSlot: p.appt_slot || dec.apptSlot || "",
+        sessionId: p.session_id || dec.sessionId || null,
+        contractStatus: p.contract_status || "", apptOutcome: p.appt_outcome || "",
+        memo: dec.memo, date: p.visited_on || "", member: p.member_name || "",
+        memberId: p.member_id || null, createdAt: "", pending: true});
+    });
+  }
+  function cacheSnapshot() {
+    try {
+      localStorage.setItem("hohan_cache_v2", JSON.stringify({
+        buildings: state.buildings, visits: state.visits, sessions: state.sessions,
+        profile: state.profile, members: state.members, settings: state.settings,
+        presence: state.presence, routes: state.routes, routeBuildings: state.routeBuildings,
+        goals: state.goals, notes: state.notes, revivals: state.revivals}));
+    } catch (e) { /* 容量不足なら諦める */ }
+  }
+  function restoreCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem("hohan_cache_v2") || "null");
+      if (!c || !c.buildings || !c.buildings.length) return false;
+      Object.assign(state, {buildings: c.buildings, visits: c.visits || [], sessions: c.sessions || [],
+        profile: c.profile, members: c.members || [], settings: c.settings || state.settings,
+        presence: c.presence || [], routes: c.routes || [], routeBuildings: c.routeBuildings || [],
+        goals: c.goals || [], notes: c.notes || {}, revivals: c.revivals || []});
+      mergeQueue(); rebuildIndex();
+      return true;
+    } catch (e) { return false; }
+  }
+  function saveQueue() {
+    try { localStorage.setItem("hohan_queue", JSON.stringify(state.queue)); } catch (e) {}
+  }
+  function saveNotifyQueue() {
+    try { localStorage.setItem("hohan_notify_queue", JSON.stringify(state.notifyQueue)); } catch (e) {}
+  }
+
+  /* ---- 読み取り（画面用） ---- */
+  function buildingVisits(b) { return visitsByBuilding.get(String(b.id)) || []; }
+  function revivalTime(buildingId, room) {
+    const r = state.revivals.find(x => String(x.building_id) === String(buildingId)
+      && String(parseInt(x.room, 10) || x.room) === String(parseInt(room, 10) || room));
+    return r ? new Date(r.revived_at).getTime() : 0;
+  }
+  function roomState(b) {
+    const m = new Map();
+    (b.installed || []).forEach(r => m.set(String(r),
+      {room: String(r), code: 6, detail: "設置先", exclude: true, installed: true}));
+    buildingVisits(b).forEach(v => {
+      const prev = m.get(String(v.room));
+      if (prev && prev.installed && D.detailOf(v) === "契約済") return;
+      let exclude = D.isExcludeVisit(v);
+      /* 除外の復活: 復活が最新の除外記録より後なら回る対象に戻る */
+      if (exclude && revivalTime(b.id, v.room) > new Date(v.createdAt || 0).getTime()) exclude = false;
+      m.set(String(v.room), {room: String(v.room), code: +v.code, detail: D.detailOf(v),
+        exclude, installed: !!(prev && prev.installed), memo: v.memo, date: v.date,
+        member: v.member, apptDate: v.apptDate, apptSlot: v.apptSlot, visit: v});
+    });
+    return [...m.values()].sort((a, b) => (parseInt(a.room) || 99999) - (parseInt(b.room) || 99999));
+  }
+  function targetUnits(b) {
+    const total = parseInt(b.total, 10) || 0;
+    const ex = roomState(b).filter(r => r.exclude).length;
+    return Math.max(total - ex, 0);
+  }
+  function skipSetFor(b) {
+    const s = new Set();
+    (b.installed || []).forEach(r => s.add(String(parseInt(r, 10) || r)));
+    roomState(b).forEach(r => { if (r.exclude) s.add(String(parseInt(r.room, 10) || r.room)); });
+    if (state.activeSession && String(state.activeSession.buildingId) === String(b.id)) {
+      state.visits.filter(v => v.sessionId === state.activeSession.id)
+        .forEach(v => s.add(String(parseInt(v.room, 10) || v.room)));
+    }
+    return s;
+  }
+  function search(q, filters) {
+    const nq = norm(q);
+    if (!nq && !filters.al && !filters.wifi) return [];
+    return state.buildings.filter(b =>
+      (!nq || norm(b.name).includes(nq) || norm(b.addr).includes(nq))
+      && (!filters.al || b.al === "なし")
+      && (!filters.wifi || b.wifi === "なし"));
+  }
+  function latestByRoom() {
+    const m = new Map();
+    state.visits.forEach(v => m.set(String(v.buildingId || v.building) + "|" + v.room, v));
+    return [...m.values()];
+  }
+  function myGoal() {
+    const g = state.goals.find(x => String(x.member_id) === String(myId()));
+    if (g) return {monthlyContracts: +g.monthly_contracts || 0,
+      cancelRateLimit: g.cancel_rate_limit == null ? null : +g.cancel_rate_limit};
+    const legacy = (state.settings.goals || {})[myName()] || {};
+    return {monthlyContracts: +legacy.gains || 0, cancelRateLimit: null};
+  }
+  function eligibleData(memberId, fromDate) {
+    let elig = D.eligibleSessions(state.sessions);
+    if (memberId) elig = elig.filter(s => String(s.memberId) === String(memberId));
+    if (fromDate) elig = elig.filter(s => new Date(s.startedAt) >= fromDate);
+    const ids = new Set(elig.map(s => s.id));
+    const vs = state.visits.filter(v => v.sessionId && ids.has(v.sessionId)
+      && /^\d{4}-\d{2}-\d{2}$/.test(v.date || "") && D.detailOf(v) !== "契約済");
+    return {sessions: elig, visits: vs};
+  }
+  function monthContracts(memberId) {
+    const now = new Date();
+    const start = todayStr(new Date(now.getFullYear(), now.getMonth(), 1));
+    return state.visits.filter(v =>
+      (!memberId || String(v.memberId) === String(memberId))
+      && D.isContract(v) && v.contractStatus !== "cancelled"
+      && v.date >= start).length;
+  }
+  function ranking() {
+    const now = new Date();
+    const start = todayStr(new Date(now.getFullYear(), now.getMonth(), 1));
+    const counts = new Map();
+    state.visits.forEach(v => {
+      if (!D.isContract(v) || v.contractStatus === "cancelled" || v.date < start) return;
+      const name = v.member || "不明";
+      counts.set(name, (counts.get(name) || 0) + 1);
+    });
+    state.members.forEach(m => { if (!counts.has(m.name)) counts.set(m.name, 0); });
+    return [...counts.entries()].map(([name, count]) => ({name, count}))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ja"));
+  }
+  function todayVisits() {
+    const today = todayStr();
+    const closedIds = new Set();
+    let total = 0;
+    state.sessions.forEach(s => {
+      if (String(s.memberId) === String(myId()) && s.closed && +s.totalVisited > 0
+          && todayStr(new Date(s.startedAt)) === today) {
+        total += +s.totalVisited; closedIds.add(s.id);
+      }
+    });
+    total += state.visits.filter(v => String(v.memberId) === String(myId())
+      && v.date === today && !(v.sessionId && closedIds.has(v.sessionId))).length;
+    return total;
+  }
+  function routeBuildingsOf(routeId) {
+    return state.routeBuildings.filter(r => r.route_id === routeId)
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map(r => buildingById.get(String(r.building_id))).filter(Boolean);
+  }
+  function myRoute(date, status) {
+    return state.routes.find(r => String(r.member_id) === String(myId())
+      && r.route_date === date && (!status || r.status === status));
+  }
+
+  /* ---- 書き換えの窓口 ---- */
+  function queueNotify(ev) {
+    state.notifyQueue.push(Object.assign({at: new Date().toISOString()}, ev));
+    saveNotifyQueue(); flushNotify();
+  }
+  let notifyFlushing = false;
+  async function flushNotify() {
+    if (notifyFlushing || !state.notifyQueue.length || !Api.session || !Api.vapidPublicKey) return;
+    notifyFlushing = true;
+    try {
+      while (state.notifyQueue.length) {
+        try {
+          await Api.notify(state.notifyQueue[0]);
+          state.notifyQueue.shift(); saveNotifyQueue();
+        } catch (e) {
+          if ([400, 401, 403, 404].includes(e.status)) {
+            state.notifyQueue.shift(); saveNotifyQueue();
+          } else break;
+        }
+      }
+    } finally { notifyFlushing = false; }
+  }
+  let syncing = false;
+  async function syncQueue() {
+    if (syncing || !state.queue.length || !Api.session) return;
+    syncing = true;
+    try {
+      while (state.queue.length) {
+        const p = state.queue[0];
+        try {
+          const inserted = await Api.json("/rest/v1/visits", {method: "POST",
+            headers: {"Prefer": "return=representation"}, body: JSON.stringify(p)});
+          const local = state.visits.find(v => v.clientId === p.client_id);
+          if (local && inserted && inserted[0]) { local.id = inserted[0].id; local.pending = false; }
+          state.queue.shift(); saveQueue();
+        } catch (e) {
+          if (/contract_status|appt_outcome/i.test(e.message)) {
+            /* v2追加SQL未実行: 新カラムなしで送る（タグは使わない） */
+            const legacy = Object.assign({}, p);
+            delete legacy.contract_status; delete legacy.appt_outcome;
+            const inserted = await Api.json("/rest/v1/visits", {method: "POST",
+              headers: {"Prefer": "return=representation"}, body: JSON.stringify(legacy)});
+            const local = state.visits.find(v => v.clientId === p.client_id);
+            if (local && inserted && inserted[0]) { local.id = inserted[0].id; local.pending = false; }
+            state.queue.shift(); saveQueue();
+          } else if (e.status === 409) {
+            state.queue.shift(); saveQueue();
+          } else break;
+        }
+      }
+    } catch (e) { /* 同期待ちとして残る */ }
+    finally { syncing = false; saveQueue(); cacheSnapshot(); flushNotify(); }
+  }
+  function addVisit(v) {
+    state.visits.push(v); state.undoStack.push(v); rebuildIndex();
+    state.queue.push(visitPayload(v)); saveQueue(); cacheSnapshot();
+    if (D.isContract(v)) {
+      queueNotify({type: "contract", building: v.building, room: v.room, clientId: v.clientId});
+    }
+    syncQueue(); updatePresence();
+  }
+  async function deleteVisit(v) {
+    if (v.id && !v.pending) {
+      await Api.json("/rest/v1/visits?id=eq." + encodeURIComponent(v.id), {method: "DELETE"});
+    }
+    if (v.clientId) state.queue = state.queue.filter(q => q.client_id !== v.clientId);
+    state.visits = state.visits.filter(x => x !== v);
+    state.undoStack = state.undoStack.filter(x => x !== v);
+    saveQueue(); rebuildIndex(); cacheSnapshot();
+  }
+  async function patchVisit(v, patch, localPatch) {
+    Object.assign(v, localPatch);
+    if (v.id && !v.pending) {
+      try {
+        await Api.json("/rest/v1/visits?id=eq." + encodeURIComponent(v.id),
+          {method: "PATCH", headers: {"Prefer": "return=minimal"}, body: JSON.stringify(patch)});
+      } catch (e) {
+        if (!/contract_status|appt_outcome/i.test(e.message)) throw e;
+      }
+    } else if (v.clientId) {
+      const q = state.queue.find(x => x.client_id === v.clientId);
+      if (q) Object.assign(q, patch);
+      saveQueue();
+    }
+    rebuildIndex(); cacheSnapshot();
+  }
+  function persistSession(id) {
+    const s = state.sessions.find(x => x.id === id);
+    if (!s) return;
+    cacheSnapshot();
+    Api.json("/rest/v1/sessions", {method: "POST",
+      headers: {"Prefer": "resolution=merge-duplicates,return=minimal"},
+      body: JSON.stringify({id: s.id, member_id: myId(), member_name: s.member,
+        building_id: buildingById.has(String(s.buildingId)) ? s.buildingId : null,
+        building_name: s.building, started_at: s.startedAt, ended_at: s.endedAt,
+        total_visited: s.totalVisited, closed: s.closed, updated_at: new Date().toISOString()})
+    }).catch(() => {});
+  }
+  function startSession(building, floor) {
+    if (state.activeSession && String(state.activeSession.buildingId) !== String(building.id)) {
       abandonSession();
     }
-  }
-  current=next;
-  switchTab("list",true);
-  $("listView").classList.add("hidden");$("detailView").classList.remove("hidden");window.scrollTo(0,0);
-  renderDetail();
-}
-function visitLabel(v){
-  const det=detailOf(v),auth=authorityOf(v);
-  let s=det;
-  if(auth&&!["不在","インターホンアウト","未設"].includes(det))s=auth+"・"+det;
-  if(det==="アポ"&&v.apptDate)s+="（"+v.apptDate+(v.apptSlot?" "+v.apptSlot:"")+"）";
-  return s;
-}
-function renderDetail(){
-  const b=current,rooms=roomState(b),ex=rooms.filter(r=>r.exclude),follow=rooms.filter(r=>!r.exclude);
-  const total=parseInt(b.total)||0;
-  $("detail").innerHTML=`<div class="name" style="font-size:20px">${esc(b.name)}</div><div class="sub">${esc(b.addr)}<br>${esc(b.total==null?"-":b.total)}戸・申込${esc(b.applied||0)}・導入${esc(b.intro||"-")}・オートロック ${esc(b.al||"未確認")}・無料Wi-Fi ${esc(b.wifi||"未確認")}</div>
-  <div class="badges"><span class="badge red">次回回らない ${ex.length}部屋</span><span class="badge amber">再訪・残す ${follow.length}部屋</span>${total?`<span class="badge green">回る対象 約${Math.max(total-ex.length,0)}戸</span>`:""}</div>
-  <label>次回回らない部屋</label><div class="rooms">${ex.map(r=>`<span class="room exclude">${esc(r.room)}</span>`).join("")||'<span class="small">なし</span>'}</div>
-  <label>再訪・残す部屋</label><div class="rooms">${follow.map(r=>`<span class="room follow">${esc(r.room)}</span>`).join("")||'<span class="small">なし</span>'}</div>`;
-  renderInput();
-  renderNearby();
-  const hist=buildingVisits(b).slice().reverse();
-  $("history").innerHTML=hist.map(v=>`<div>${esc(v.date||"日付不明")} ${esc(v.member||"")} <b>${esc(v.room)}</b> ${esc(visitLabel(v))} ${esc(v.memo||"")}${v.pending?' <span class="badge amber">同期待ち</span>':""}
-    <button class="delBtn" data-del="${esc(v.clientId||v.id||"")}">削除</button></div>`).join("")||'<p class="small">記録なし</p>';
-  document.querySelectorAll("[data-del]").forEach(el=>el.onclick=()=>deleteVisit(el.dataset.del));
-}
-function nearbyCandidates(b){
-  const visitedIds=new Set(visits.map(v=>v.buildingId));
-  return buildings
-    .filter(x=>x.id!==b.id&&x.al==="なし"&&x.wifi==="なし"&&!visitedIds.has(x.id))
-    .map(x=>({b:x,score:commonPrefixLen(String(b.addr||""),String(x.addr||""))}))
-    .sort((a,c)=>c.score-a.score||(parseInt(c.b.total)||0)-(parseInt(a.b.total)||0))
-    .slice(0,5);
-}
-function renderNearby(){
-  const list=nearbyCandidates(current);
-  $("nearbyBody").innerHTML=list.length?list.map(({b})=>{
-    const ex=roomState(b).filter(r=>r.exclude).length;
-    const total=parseInt(b.total)||0;
-    return `<button class="building" data-near="${esc(b.id)}"><div class="name">${esc(b.name)}</div><div class="sub">${esc(b.addr)}<br>${esc(b.total==null?"-":b.total)}戸・申込${esc(b.applied||0)}${total?"・対象 約"+Math.max(total-ex,0)+"戸":""}</div></button>`;
-  }).join(""):'<p class="small">条件に合う未訪問棟が見つかりませんでした。</p>';
-  document.querySelectorAll("[data-near]").forEach(el=>el.onclick=()=>openBuilding(el.dataset.near));
-}
-async function deleteVisit(key){
-  const v=visits.find(x=>String(x.clientId||x.id)===String(key));
-  if(!v)return;
-  if(!confirm(v.room+"号室の記録（"+visitLabel(v)+"）を削除しますか？"))return;
-  try{
-    if(SHARED&&v.id&&!v.pending){
-      await sbJson("/rest/v1/visits?id=eq."+encodeURIComponent(v.id),{method:"DELETE"});
-    }
-    if(v.clientId)queue=queue.filter(q=>q.client_id!==v.clientId);
-    visits=visits.filter(x=>x!==v);
-    undoStack=undoStack.filter(x=>x!==v);
-    saveQueue();saveLocal();cacheSnapshot();
-    renderDetail();renderList();
-  }catch(e){alert("削除に失敗しました: "+e.message);}
-}
-
-// ---- 入力画面（開始階選択→1号室から順に進む2段階入力） ----
-function sessionCount(){return activeSession?visits.filter(v=>v.sessionId===activeSession.id).length:0;}
-function renderInput(){
-  const card=$("inputCard");
-  if(!activeSession||activeSession.buildingId!==current.id){
-    const other=activeSession?`<p class="error">「${esc(activeSession.building)}」の回が締まっていません。ここで開始すると、前の回は締めずに終わります（統計に入りません）。</p>`:"";
-    card.innerHTML=`<b>訪問を記録</b>${other}
-    <label>何階から始める？</label>
-    <div class="floorPick">${[1,2,3,4,5,6,7,8,9,10].map(f=>`<button data-floor="${f}">${f}階</button>`).join("")}</div>
-    <div class="row"><input id="startFloor" type="number" min="1" max="60" value="1" inputmode="numeric">
-    <button class="primary" id="startBtn">この階の1号室から開始</button></div>
-    <p class="small">設置済み・次回回らない部屋は自動で飛ばします。不在も含めて1部屋ずつタップで進み、回った総戸数は自動で数えます。</p>`;
-    document.querySelectorAll("[data-floor]").forEach(el=>el.onclick=()=>{$("startFloor").value=el.dataset.floor;startSession(+el.dataset.floor);});
-    $("startBtn").onclick=()=>startSession(Math.max(1,parseInt($("startFloor").value,10)||1));
-    return;
-  }
-  const s=activeSession;
-  const room=roomNumber(s.floor,s.seq);
-  const stage2=s.stage===2;
-  card.innerHTML=`
-  <div class="row" style="align-items:center"><b style="flex:1">訪問を記録（この回 ${sessionCount()}件）</b>
-  <button class="undoSmall" id="undoBtn" ${undoStack.length?"":"disabled"}>↩ 戻す</button></div>
-  <div class="bigRoom">${esc(room)}<span style="font-size:18px">号室</span></div>
-  <div class="floorLabel">${s.floor}階</div>
-  <div id="stage1" class="${stage2?"hidden":""}">
-    <div class="resultGrid">
-      <button data-detail="不在">不在</button>
-      <button data-detail="インターホンアウト">インターホンアウト</button>
-      <button data-detail="未設">未設</button>
-      <button data-detail="__face" class="faceBtn">対面した</button>
-    </div>
-  </div>
-  <div id="stage2" class="${stage2?"":"hidden"}">
-    <div class="authRow">
-      <button data-auth="主権" class="${s.authority==="主権"?"sel":""}">主権</button>
-      <button data-auth="副主権" class="${s.authority==="副主権"?"sel":""}">副主権</button>
-    </div>
-    <div class="resultGrid">
-      <button data-detail="拒否">拒否</button>
-      <button data-detail="商談（外）">商談（外）</button>
-      <button data-detail="商談（中）">商談（中）</button>
-      <button data-detail="再訪">再訪</button>
-      <button data-detail="アポ">アポ</button>
-      <button data-detail="契約（即決）">契約（即決）</button>
-      <button data-detail="契約（アポ）">契約（アポ）</button>
-      <button data-detail="__back">← 戻る</button>
-    </div>
-    <div id="apptPanel" class="${s.pendingAppt?"":"hidden"}">
-      <label>アポの日付</label>
-      <input id="apptDate" type="date" value="${esc(s.apptDate||todayStr())}" style="width:100%">
-      <div class="slotRow">${["朝","昼","夕方","夜"].map(x=>`<button data-slot="${x}" class="${s.apptSlot===x?"sel":""}">${x}</button>`).join("")}</div>
-      <button class="primary" id="apptConfirm" style="width:100%">この日時でアポを記録</button>
-    </div>
-  </div>
-  <div class="floorGrid">
-    <button id="floorDown">↓ 下のフロアへ</button>
-    <button id="floorUp">↑ 上のフロアへ</button>
-  </div>
-  <p class="small">フロアの最後の部屋の次に存在しない号室が表示されたら、上のフロア移動ボタンを押してください。その号室は存在しないものとして記録されません。</p>
-  <label>メモ（任意。再訪・アポの時間など）</label>
-  <textarea id="memo" placeholder="例: 18時から20時／平日夕方">${esc(s.memoDraft||"")}</textarea>
-  <div class="row" style="margin-top:10px">
-    <input id="jumpRoom" inputmode="numeric" placeholder="部屋番号を直接指定 例:305">
-    <button id="jumpBtn" style="flex:0 0 90px">移動</button>
-  </div>
-  <button class="primary" id="closeBtn" style="width:100%;margin-top:12px">この棟を締める（総戸数 ${sessionCount()}）</button>
-  <p class="small" id="lastSaved">${esc(s.lastSaved||"")}</p>
-  <p class="error" id="saveError"></p>`;
-  document.querySelectorAll("[data-detail]").forEach(el=>el.onclick=()=>onDetail(el.dataset.detail));
-  document.querySelectorAll("[data-auth]").forEach(el=>el.onclick=()=>{s.authority=el.dataset.auth;renderInput();});
-  document.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>{s.apptSlot=el.dataset.slot;renderInput();});
-  const ad=$("apptDate");if(ad)ad.onchange=()=>{s.apptDate=ad.value;};
-  const ac=$("apptConfirm");if(ac)ac.onclick=()=>{
-    s.apptDate=$("apptDate").value;
-    if(!s.apptDate){alert("アポの日付を入れてください");return;}
-    recordVisit("アポ");
-  };
-  $("floorUp").onclick=()=>moveFloor(1);
-  $("floorDown").onclick=()=>moveFloor(-1);
-  $("undoBtn").onclick=undoLast;
-  $("closeBtn").onclick=()=>{
-    const cnt=sessionCount();
-    const input=prompt("回った総戸数を入れて締めます（自動で数えた件数が入っています）",String(cnt));
-    if(input===null)return;
-    const total=parseInt(input,10);
-    if(!total||total<1){alert("総戸数は1以上で入れてください。締めずに終わる場合は別の棟へ移動してください。");return;}
-    closeSession(total,false);
-    renderDetail();renderList();
-  };
-  $("jumpBtn").onclick=()=>{
-    const p=parseRoom($("jumpRoom").value);
-    if(!p){alert("部屋番号の形が違います（例: 305）");return;}
-    s.floor=p.floor;s.seq=p.seq;s.stage=1;s.pendingAppt=false;renderInput();
-  };
-  $("memo").oninput=e=>{s.memoDraft=e.target.value;};
-}
-function startSession(floor){
-  if(activeSession&&activeSession.buildingId!==current.id)abandonSession();
-  const pos=startFloorRoom(floor,skipSetFor(current));
-  activeSession={id:newId(),buildingId:current.id,building:current.name,
-    member:myName(),memberId:myId(),startedAt:new Date().toISOString(),
-    floor:pos.floor,seq:pos.seq,stage:1,authority:"主権",apptSlot:"夕方",apptDate:todayStr(),
-    pendingAppt:false,memoDraft:"",lastSaved:""};
-  sessions.push({id:activeSession.id,memberId:myId(),member:myName(),buildingId:current.id,
-    building:current.name,startedAt:activeSession.startedAt,endedAt:null,totalVisited:null,closed:false});
-  persistSession(activeSession.id);
-  updatePresence();
-  queueNotifyEvent({type:"start",building:current.name});
-  renderInput();
-}
-function moveFloor(delta){
-  const s=activeSession;if(!s)return;
-  const nextFloor=Math.max(1,s.floor+delta);
-  if(nextFloor===s.floor)return;
-  // 表示中の号室は記録せず、そのフロアは終わったものとして移る
-  const pos=startFloorRoom(nextFloor,skipSetFor(current));
-  s.floor=pos.floor;s.seq=pos.seq;s.stage=1;s.pendingAppt=false;
-  renderInput();
-}
-function onDetail(detail){
-  const s=activeSession;if(!s)return;
-  if(detail==="__face"){s.stage=2;renderInput();return;}
-  if(detail==="__back"){s.stage=1;s.pendingAppt=false;renderInput();return;}
-  if(detail==="アポ"){s.pendingAppt=true;renderInput();return;}
-  recordVisit(detail);
-}
-let recording=false;
-async function recordVisit(detail){
-  const s=activeSession;if(!s||recording)return;
-  recording=true;
-  try{
-    const room=roomNumber(s.floor,s.seq);
-    const authority=s.stage===2?s.authority:"";
-    const code=codeForDetail(detail,authority);
-    const v={id:null,clientId:newId(),buildingId:current.id,building:current.name,room,code,
-      status:detail,detail,authority,
-      apptDate:detail==="アポ"?s.apptDate:"",apptSlot:detail==="アポ"?s.apptSlot:"",
-      sessionId:s.id,memo:(s.memoDraft||"").trim(),date:todayStr(),
-      member:myName(),memberId:myId(),createdAt:new Date().toISOString(),pending:SHARED};
-    visits.push(v);undoStack.push(v);
-    s.lastSaved="記録済み: "+room+"号室 "+visitLabel(v);
-    s.memoDraft="";s.stage=1;s.pendingAppt=false;
-    const next=advanceRoom({floor:s.floor,seq:s.seq},skipSetFor(current));
-    s.floor=next.floor;s.seq=next.seq;
-    saveLocal();cacheSnapshot();
-    renderDetail();renderList();
-    if(SHARED){
-      queue.push(visitPayload(v));saveQueue();
-      if(detail==="契約（即決）"||detail==="契約（アポ）"){
-        queueNotifyEvent({type:"contract",building:current.name,room:room,clientId:v.clientId});
-      }
-      syncQueue();
-    }
+    const pos = D.startFloorRoom(floor, skipSetFor(building));
+    state.activeSession = {id: newId(), buildingId: building.id, building: building.name,
+      startedAt: new Date().toISOString(), floor: pos.floor, seq: pos.seq,
+      stage: 1, authority: "主権", apptSlot: "夕方", apptDate: todayStr(),
+      pendingAppt: false, memoDraft: "", lastSaved: ""};
+    state.sessions.push({id: state.activeSession.id, memberId: myId(), member: myName(),
+      buildingId: building.id, building: building.name,
+      startedAt: state.activeSession.startedAt, endedAt: null, totalVisited: null, closed: false});
+    persistSession(state.activeSession.id);
     updatePresence();
-  }finally{recording=false;}
-}
-function visitPayload(v){
-  return {visited_on:v.date,member_id:myId(),member_name:v.member,
-    building_id:buildings.some(b=>String(b.id)===String(v.buildingId))?v.buildingId:null,
-    building_name:v.building,room:v.room,code:v.code,status:v.detail||v.status,
-    detail:v.detail||"",authority:v.authority||"",
-    appt_date:v.apptDate||null,appt_slot:v.apptSlot||"",
-    session_id:v.sessionId||null,client_id:v.clientId||null,
-    memo:(v.memo||"")+encodeTags(v)};
-}
-let syncing=false;
-async function syncQueue(){
-  if(!SHARED||syncing||!queue.length||!session)return;
-  syncing=true;
-  try{
-    while(queue.length){
-      const payload=queue[0];
-      try{
-        const inserted=await sbJson("/rest/v1/visits",{method:"POST",
-          headers:{"Prefer":"return=representation"},body:JSON.stringify(payload)});
-        const saved=inserted&&inserted[0];
-        const local=visits.find(v=>v.clientId===payload.client_id);
-        if(local&&saved){local.id=saved.id;local.pending=false;}
-        queue.shift();saveQueue();
-      }catch(e){
-        if(/column|detail|authority|appt_|session_id|client_id/i.test(e.message)){
-          // 追加SQL未実行: 旧列だけで送り直す（詳細はmemoのタグに残る）
-          const legacy={visited_on:payload.visited_on,member_id:payload.member_id,
-            member_name:payload.member_name,building_id:payload.building_id,
-            building_name:payload.building_name,room:payload.room,code:payload.code,
-            status:payload.status,memo:payload.memo};
-          const inserted=await sbJson("/rest/v1/visits",{method:"POST",
-            headers:{"Prefer":"return=representation"},body:JSON.stringify(legacy)});
-          const local=visits.find(v=>v.clientId===payload.client_id);
-          if(local&&inserted&&inserted[0]){local.id=inserted[0].id;local.pending=false;}
-          queue.shift();saveQueue();
-        }else if(e.status===409){
-          queue.shift();saveQueue(); // 既に登録済み
-        }else{
-          break; // オフライン等。次回に回す
-        }
-      }
+    queueNotify({type: "start", building: building.name});
+    return state.activeSession;
+  }
+  function sessionCount() {
+    return state.activeSession
+      ? state.visits.filter(v => v.sessionId === state.activeSession.id).length : 0;
+  }
+  function closeSession(total) {
+    if (!state.activeSession) return;
+    const s = state.sessions.find(x => x.id === state.activeSession.id);
+    if (s) { s.totalVisited = total; s.closed = true; s.endedAt = new Date().toISOString(); persistSession(s.id); }
+    state.activeSession = null;
+    clearPresence();
+  }
+  function abandonSession() {
+    if (!state.activeSession) return;
+    const s = state.sessions.find(x => x.id === state.activeSession.id);
+    if (s) { s.endedAt = new Date().toISOString(); s.closed = false; s.totalVisited = null; persistSession(s.id); }
+    state.activeSession = null;
+    clearPresence();
+  }
+  function updatePresence() {
+    if (!state.activeSession) return;
+    const last = state.visits.filter(v => v.sessionId === state.activeSession.id).slice(-1)[0];
+    Api.json("/rest/v1/presence", {method: "POST",
+      headers: {"Prefer": "resolution=merge-duplicates,return=minimal"},
+      body: JSON.stringify({member_id: myId(), member_name: myName(),
+        building_id: buildingById.has(String(state.activeSession.buildingId)) ? state.activeSession.buildingId : null,
+        building_name: state.activeSession.building, session_id: state.activeSession.id,
+        started_at: state.activeSession.startedAt,
+        last_record_at: last ? last.createdAt : state.activeSession.startedAt,
+        record_count: sessionCount(), updated_at: new Date().toISOString()})
+    }).catch(() => {});
+  }
+  function clearPresence() {
+    if (!myId()) return;
+    Api.json("/rest/v1/presence?member_id=eq." + encodeURIComponent(myId()), {method: "DELETE"}).catch(() => {});
+  }
+  async function refreshPresence() {
+    try { state.presence = await Api.json("/rest/v1/presence?select=*"); } catch (e) {}
+    return state.presence;
+  }
+  async function saveSettings() {
+    cacheSnapshot();
+    await Api.json("/rest/v1/app_settings", {method: "POST",
+      headers: {"Prefer": "resolution=merge-duplicates,return=minimal"},
+      body: JSON.stringify({key: "app", value: state.settings, updated_at: new Date().toISOString()})});
+  }
+  async function saveGoal(monthlyContracts, cancelRateLimit) {
+    const row = {member_id: myId(), member_name: myName(),
+      monthly_contracts: monthlyContracts, cancel_rate_limit: cancelRateLimit,
+      updated_at: new Date().toISOString()};
+    await Api.json("/rest/v1/member_goals", {method: "POST",
+      headers: {"Prefer": "resolution=merge-duplicates,return=minimal"}, body: JSON.stringify(row)});
+    const i = state.goals.findIndex(g => String(g.member_id) === String(myId()));
+    if (i >= 0) state.goals[i] = row; else state.goals.push(row);
+    /* 目標達成通知はEdge Functionが app_settings の goals を読むため、管理者の分だけ写す */
+    if (isAdmin()) {
+      state.settings.goals = state.settings.goals || {};
+      state.settings.goals[myName()] = {visits: 0, gains: monthlyContracts};
+      saveSettings().catch(() => {});
     }
-  }catch(e){/* 同期失敗は同期待ち表示で分かる */}
-  finally{
-    syncing=false;saveQueue();cacheSnapshot();flushNotifyQueue();
-    if(current&&!$("detailView").classList.contains("hidden"))renderDetail();
+    cacheSnapshot();
   }
-}
-async function undoLast(){
-  const last=undoStack[undoStack.length-1];
-  if(!last)return;
-  if(!confirm("直前の記録を取り消しますか？\n"+last.building+" "+last.room+"号室 "+visitLabel(last)))return;
-  try{
-    if(SHARED&&last.id&&!last.pending){
-      await sbJson("/rest/v1/visits?id=eq."+encodeURIComponent(last.id),{method:"DELETE"});
+  async function saveNote(building, note) {
+    const row = {building_id: building.id, note, updated_by: myId(),
+      updated_by_name: myName(), updated_at: new Date().toISOString()};
+    await Api.json("/rest/v1/building_notes", {method: "POST",
+      headers: {"Prefer": "resolution=merge-duplicates,return=minimal"}, body: JSON.stringify(row)});
+    state.notes[String(building.id)] = row;
+    cacheSnapshot();
+  }
+  async function reviveRoom(building, room) {
+    const row = {building_id: building.id, room: String(room), revived_by: myId(),
+      revived_by_name: myName(), revived_at: new Date().toISOString()};
+    await Api.json("/rest/v1/exclusion_revivals", {method: "POST",
+      headers: {"Prefer": "resolution=merge-duplicates,return=minimal"}, body: JSON.stringify(row)});
+    state.revivals = state.revivals.filter(r =>
+      !(String(r.building_id) === String(building.id) && String(r.room) === String(room)));
+    state.revivals.push(row);
+    cacheSnapshot();
+  }
+  /* ルート: 下書きは端末でも保持し、確定でサーバーへ。選択は他メンバーからも見える */
+  function draftKey(date) { return "hohan_route_draft_" + date; }
+  function loadDraft(date) {
+    try { return JSON.parse(localStorage.getItem(draftKey(date)) || "[]"); } catch (e) { return []; }
+  }
+  function saveDraft(date, ids) {
+    try { localStorage.setItem(draftKey(date), JSON.stringify(ids)); } catch (e) {}
+  }
+  async function confirmRoute(date, buildingIds) {
+    let route = myRoute(date);
+    if (!route) {
+      route = {id: newId(), member_id: myId(), member_name: myName(),
+        route_date: date, status: "confirmed",
+        created_at: new Date().toISOString(), updated_at: new Date().toISOString()};
+      await Api.json("/rest/v1/routes", {method: "POST",
+        headers: {"Prefer": "return=minimal"}, body: JSON.stringify(route)});
+      state.routes.push(route);
+    } else {
+      route.status = "confirmed"; route.updated_at = new Date().toISOString();
+      await Api.json("/rest/v1/routes?id=eq." + encodeURIComponent(route.id),
+        {method: "PATCH", headers: {"Prefer": "return=minimal"},
+         body: JSON.stringify({status: "confirmed", updated_at: route.updated_at})});
+      await Api.json("/rest/v1/route_buildings?route_id=eq." + encodeURIComponent(route.id),
+        {method: "DELETE"});
+      state.routeBuildings = state.routeBuildings.filter(r => r.route_id !== route.id);
     }
-    if(last.clientId)queue=queue.filter(q=>q.client_id!==last.clientId);
-    visits=visits.filter(v=>v!==last);
-    undoStack.pop();
-    saveQueue();saveLocal();cacheSnapshot();
-    if(activeSession){
-      const p=parseRoom(last.room);
-      if(p&&last.sessionId===activeSession.id){activeSession.floor=p.floor;activeSession.seq=p.seq;}
-      activeSession.stage=1;activeSession.pendingAppt=false;
-      activeSession.lastSaved="取り消しました: "+last.room+"号室 "+visitLabel(last);
-    }
-    renderDetail();renderList();updatePresence();
-  }catch(e){alert("取り消しに失敗しました: "+e.message);}
-}
-function persistSession(id){
-  const s=sessions.find(x=>x.id===id);
-  if(!s)return;
-  saveLocal();saveLocalSessions();cacheSnapshot();
-  if(!SHARED||!dbReady)return;
-  sbJson("/rest/v1/sessions",{method:"POST",
-    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-    body:JSON.stringify({id:s.id,member_id:myId(),member_name:s.member,
-      building_id:buildings.some(b=>String(b.id)===String(s.buildingId))?s.buildingId:null,
-      building_name:s.building,started_at:s.startedAt,ended_at:s.endedAt,
-      total_visited:s.totalVisited,closed:s.closed,updated_at:new Date().toISOString()})
-  }).catch(()=>{});
-}
-function closeSession(total,silent){
-  if(!activeSession)return;
-  const s=sessions.find(x=>x.id===activeSession.id);
-  if(s){s.totalVisited=total;s.closed=true;s.endedAt=new Date().toISOString();persistSession(s.id);}
-  const name=activeSession.building;
-  activeSession=null;
-  clearPresence();
-  if(!silent)alert(name+" を締めました。総戸数"+total+"で統計に入ります。");
-}
-function abandonSession(){
-  if(!activeSession)return;
-  const s=sessions.find(x=>x.id===activeSession.id);
-  if(s){s.endedAt=new Date().toISOString();s.closed=false;s.totalVisited=null;persistSession(s.id);}
-  activeSession=null;
-  clearPresence();
-}
-function updatePresence(){
-  if(!SHARED||!dbReady||!activeSession)return;
-  const last=visits.filter(v=>v.sessionId===activeSession.id).slice(-1)[0];
-  sbJson("/rest/v1/presence",{method:"POST",
-    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-    body:JSON.stringify({member_id:myId(),member_name:myName(),
-      building_id:buildings.some(b=>String(b.id)===String(activeSession.buildingId))?activeSession.buildingId:null,
-      building_name:activeSession.building,session_id:activeSession.id,
-      started_at:activeSession.startedAt,
-      last_record_at:last?last.createdAt:activeSession.startedAt,
-      record_count:sessionCount(),updated_at:new Date().toISOString()})
-  }).catch(()=>{});
-}
-function clearPresence(){
-  if(!SHARED||!dbReady||!myId())return;
-  sbJson("/rest/v1/presence?member_id=eq."+encodeURIComponent(myId()),{method:"DELETE"}).catch(()=>{});
-}
-$("backBtn").onclick=()=>{
-  if(activeSession&&current&&activeSession.buildingId===current.id){
-    const cnt=sessionCount();
-    if(!confirm(`「${activeSession.building}」の回が締まっていません（記録${cnt}件）。\nOK＝総戸数${cnt}で締めて戻る／キャンセル＝この棟に留まる`))return;
-    closeSession(cnt,true);
-  }
-  $("detailView").classList.add("hidden");$("listView").classList.remove("hidden");renderList();
-};
-$("q").oninput=renderList;
-
-// ---- 稼働中・再訪リスト ----
-function fmtTime(iso){
-  if(!iso)return "-";
-  const d=new Date(iso);
-  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
-}
-async function renderPresence(){
-  let rows=presenceRows;
-  if(SHARED&&dbReady){
-    try{rows=await sbJson("/rest/v1/presence?select=*");presenceRows=rows;}catch(e){}
-  }
-  if(!SHARED&&activeSession){
-    const last=visits.filter(v=>v.sessionId===activeSession.id).slice(-1)[0];
-    rows=[{member_name:myName(),building_name:activeSession.building,started_at:activeSession.startedAt,
-      last_record_at:last?last.createdAt:activeSession.startedAt,record_count:sessionCount()}];
-  }
-  const now=Date.now();
-  const alive=rows.filter(r=>{
-    const t=new Date(r.last_record_at||r.started_at||0).getTime();
-    return t&&now-t<PRESENCE_EXPIRE_MS;
-  });
-  // 同じ棟の人をまとめる（分担が見える形）
-  const byBuilding={};
-  alive.forEach(r=>{(byBuilding[r.building_name||"不明"]=byBuilding[r.building_name||"不明"]||[]).push(r);});
-  $("presenceBody").innerHTML=Object.keys(byBuilding).length?Object.entries(byBuilding).map(([name,list])=>
-    `<div style="border-top:1px solid var(--line);padding:9px 0"><b>${esc(name)}</b>`+
-    list.map(r=>`<div class="small">${esc(r.member_name||"")}・開始 ${fmtTime(r.started_at)}・最後の記録 ${fmtTime(r.last_record_at)}・この棟で${esc(r.record_count||0)}件</div>`).join("")+"</div>"
-  ).join(""):'<p class="small">今稼働中のメンバーはいません。</p>';
-}
-function latestFollowUps(){
-  const m=new Map();
-  visits.forEach(v=>{
-    if(!v.buildingId&&!v.building)return;
-    m.set((v.buildingId||v.building)+"|"+v.room,v);
-  });
-  return [...m.values()];
-}
-function renderRevisit(){
-  const latest=latestFollowUps();
-  const appts=latest.filter(v=>detailOf(v)==="アポ")
-    .sort((a,b)=>apptSortKey(a)<apptSortKey(b)?-1:1);
-  const revisits=latest.filter(v=>detailOf(v)==="再訪"||detailOf(v)==="商談（外）"||detailOf(v)==="商談（中）")
-    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  const line=v=>`<div><button class="building" data-open="${esc(v.buildingId||"")}" style="margin:0;padding:8px 10px">
-    <b>${esc(v.building||"")} ${esc(v.room)}号室</b> ${esc(visitLabel(v))}
-    <div class="small">${esc(v.member||"")}・${esc(v.date||"")} ${esc(v.memo||"")}</div></button></div>`;
-  $("apptBody").innerHTML=appts.length?appts.map(line).join(""):'<p class="small">アポはありません。</p>';
-  $("revisitBody").innerHTML=revisits.length?revisits.map(line).join(""):'<p class="small">再訪・商談中の部屋はありません。</p>';
-  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>{
-    if(el.dataset.open)openBuilding(el.dataset.open);
-  });
-}
-
-// ---- 統計（総戸数を入れて締めた回だけが母数） ----
-function periodStart(){
-  const v=$("statsPeriod").value,now=new Date();now.setHours(0,0,0,0);
-  if(v==="today")return now;
-  if(v==="week"){const d=new Date(now);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
-  if(v==="month")return new Date(now.getFullYear(),now.getMonth(),1);
-  return null;
-}
-function sessionInPeriod(s){
-  const st=periodStart();if(!st)return true;
-  return new Date(s.startedAt)>=st;
-}
-function statsData(){
-  const elig=eligibleSessions(sessions).filter(sessionInPeriod);
-  const ids=new Set(elig.map(s=>s.id));
-  const vs=visits.filter(v=>v.sessionId&&ids.has(v.sessionId)
-    &&/^\d{4}-\d{2}-\d{2}$/.test(v.date||"")
-    &&!String(v.status||"").includes("契約済")&&detailOf(v)!=="契約済");
-  return {sessions:elig,visits:vs};
-}
-function statsTable(title,sessionList,visitList){
-  const s=summarize(sessionList,visitList);
-  const d=s.detail;
-  return `<label>${esc(title)}</label><div class="kpis">
-  <div class="kpi"><b>${s.total}</b><span>訪問トータル</span></div>
-  <div class="kpi"><b>${s.contactRate}</b><span>接触率（${s.contact}件）</span></div>
-  <div class="kpi"><b>${s.gain}</b><span>契約</span></div></div>
-  <table><tr><th>項目</th><th>件数</th></tr>
-  <tr><td>不在（割り出し）</td><td>${s.absent}</td></tr>
-  <tr><td>インターホンアウト</td><td>${s.interphone}</td></tr>
-  <tr><td>未設</td><td>${s.misetsu}</td></tr>
-  <tr><td>対面（主権${s.shuken}・副主権${s.fuku}）</td><td>${s.face}</td></tr>
-  <tr><td>拒否</td><td>${d["拒否"]||0}</td></tr>
-  <tr><td>商談（外）／商談（中）＝宅内数</td><td>${d["商談（外）"]||0}／${s.takunai}</td></tr>
-  <tr><td>再訪／アポ</td><td>${d["再訪"]||0}／${d["アポ"]||0}</td></tr>
-  <tr><td>契約（即決）／契約（アポ）</td><td>${d["契約（即決）"]||0}／${d["契約（アポ）"]||0}</td></tr>
-  <tr><td>対面率（対面/接触）</td><td>${s.faceRate}</td></tr>
-  <tr><td>商談率（商談/訪問）</td><td>${s.shodanRate}</td></tr>
-  <tr><td>契約率（契約/訪問）</td><td>${s.gainRate}</td></tr>
-  <tr><td>接触→契約率</td><td>${s.gainPerContact}</td></tr></table>`;
-}
-function compareTable(title,groups){
-  // groups: [{label,sessions,visits}]
-  return `<label>${esc(title)}</label><table>
-  <tr><th>区分</th><th>訪問</th><th>接触率</th><th>商談率</th><th>契約率</th><th>契約</th></tr>`+
-  groups.map(g=>{
-    const s=summarize(g.sessions,g.visits);
-    return `<tr><td>${esc(g.label)}</td><td>${s.total}</td><td>${s.contactRate}</td><td>${s.shodanRate}</td><td>${s.gainRate}</td><td>${s.gain}</td></tr>`;
-  }).join("")+"</table>";
-}
-function groupByBuildingAttr(data,attr,labels){
-  return labels.map(([value,label])=>{
-    const ss=data.sessions.filter(s=>{
-      const b=buildings.find(x=>String(x.id)===String(s.buildingId));
-      return b&&b[attr]===value;
+    const rows = buildingIds.map((id, i) => {
+      const b = buildingById.get(String(id));
+      return {route_id: route.id, building_id: id, building_name: b ? b.name : "", sort_order: i};
     });
-    const ids=new Set(ss.map(s=>s.id));
-    return {label,sessions:ss,visits:data.visits.filter(v=>ids.has(v.sessionId))};
-  });
-}
-function renderGoals(){
-  const now=new Date();
-  const monthStart=new Date(now.getFullYear(),now.getMonth(),1);
-  const elig=eligibleSessions(sessions).filter(s=>new Date(s.startedAt)>=monthStart);
-  const ids=new Set(elig.map(s=>s.id));
-  const vs=visits.filter(v=>v.sessionId&&ids.has(v.sessionId));
-  const goals=settings.goals||{};
-  const names=[...new Set([...elig.map(s=>s.member||"不明"),...Object.keys(goals)])];
-  const visible=isAdmin()?names:names.filter(n=>n===myName());
-  if(!visible.length)return "";
-  return `<label>今月の目標進捗</label>`+visible.map(name=>{
-    const ss=elig.filter(s=>(s.member||"不明")===name);
-    const sids=new Set(ss.map(s=>s.id));
-    const s=summarize(ss,vs.filter(v=>sids.has(v.sessionId)));
-    const g=goals[name]||{};
-    const bar=(val,goal,label)=>{
-      if(!goal)return `<div class="small">${label}: ${val}（目標なし）</div>`;
-      const p=Math.min(100,Math.round(val/goal*100));
-      return `<div class="small">${label}: ${val} / ${goal}（${p}%）</div><div class="progress"><div style="width:${p}%"></div></div>`;
-    };
-    return `<div style="border-top:1px solid var(--line);padding:8px 0"><b>${esc(name)}</b>`+
-      bar(s.total,+g.visits||0,"訪問数")+bar(s.gain,+g.gains||0,"契約数")+"</div>";
-  }).join("");
-}
-function renderStats(){
-  const data=statsData();
-  let html="";
-  if(!data.sessions.length){
-    html+='<p class="small">この期間に、総戸数を入れて締めた回がまだありません。棟を回って「この棟を締める」まで進めると統計に入ります。</p>';
+    if (rows.length) {
+      await Api.json("/rest/v1/route_buildings", {method: "POST",
+        headers: {"Prefer": "return=minimal"}, body: JSON.stringify(rows)});
+    }
+    state.routeBuildings.push.apply(state.routeBuildings, rows);
+    saveDraft(date, []);
+    cacheSnapshot();
+    return route;
   }
-  html+=statsTable("全体",data.sessions,data.visits);
-  html+=compareTable("オートロック比較",groupByBuildingAttr(data,"al",[["なし","オートロックなし"],["あり","オートロックあり"]]));
-  html+=compareTable("無料Wi-Fi比較",groupByBuildingAttr(data,"wifi",[["なし","無料Wi-Fiなし"],["あり","無料Wi-Fiあり"]]));
-  const names=[...new Set(data.sessions.map(s=>s.member||"不明"))];
-  const visible=isAdmin()?names:names.filter(n=>n===myName());
-  html+=visible.map(n=>{
-    const ss=data.sessions.filter(s=>(s.member||"不明")===n);
-    const ids=new Set(ss.map(s=>s.id));
-    return statsTable(isAdmin()?n:n+"（自分）",ss,data.visits.filter(v=>ids.has(v.sessionId)));
-  }).join("");
-  if(isAdmin()&&names.length){
-    html+=`<label>メンバー比較</label><table><tr><th>担当</th><th>訪問</th><th>接触</th><th>商談</th><th>契約</th><th>接触→契約</th><th>再訪</th></tr>`+
-      names.map(n=>{
-        const ss=data.sessions.filter(s=>(s.member||"不明")===n);
-        const ids=new Set(ss.map(s=>s.id));
-        const s=summarize(ss,data.visits.filter(v=>ids.has(v.sessionId)));
-        return `<tr><td>${esc(n)}</td><td>${s.total}</td><td>${s.contact}</td><td>${s.shodan}</td><td>${s.gain}</td><td>${s.gainPerContact}</td><td>${s.detail["再訪"]||0}</td></tr>`;
-      }).join("")+"</table>";
-  }
-  html+=renderGoals();
-  $("statsBody").innerHTML=html;
-}
-
-// ---- 管理 ----
-function renderAdmin(){
-  $("membersBody").innerHTML=members.map(m=>{
-    const isSelf=profile&&String(m.id)===String(profile.id);
-    return `<div class="memberRow">
-    <div class="grow"><b>${esc(m.name)}${isSelf?"（自分）":""}</b><div class="small">${m.active?"有効":"停止中"}・${esc(m.role)}${isSelf?"・変更不可":""}</div></div>
-    <select data-role="${esc(m.id)}" ${isSelf?"disabled":""}><option value="member" ${m.role==="member"?"selected":""}>member</option><option value="admin" ${m.role==="admin"?"selected":""}>admin</option></select>
-    <button data-toggle="${esc(m.id)}" ${isSelf?"disabled":""}>${m.active?"停止する":"有効化"}</button></div>`;}).join("")||'<p class="small">メンバーなし</p>';
-  document.querySelectorAll("[data-role]").forEach(el=>el.onchange=()=>updateMember(el.dataset.role,{role:el.value}));
-  document.querySelectorAll("[data-toggle]").forEach(el=>el.onclick=()=>{
-    const m=members.find(x=>String(x.id)===String(el.dataset.toggle));
-    if(m)updateMember(m.id,{active:!m.active});
-  });
-  $("presenceVisibility").value=settings.presenceVisibility||"admin";
-  settings.notifications=Object.assign({},DEFAULT_NOTIFY,settings.notifications||{});
-  $("notifyStartScope").value=settings.notifications.startScope;
-  $("notifyContractScope").value=settings.notifications.contractScope;
-  const goals=settings.goals||{};
-  $("goalsBody").innerHTML=members.map(m=>{
-    const g=goals[m.name]||{};
-    return `<div class="memberRow"><div class="grow"><b>${esc(m.name)}</b></div>
-    <label style="margin:0">訪問 <input type="number" min="0" data-goal-visits="${esc(m.name)}" value="${esc(g.visits||0)}" style="width:80px"></label>
-    <label style="margin:0">契約 <input type="number" min="0" data-goal-gains="${esc(m.name)}" value="${esc(g.gains||0)}" style="width:70px"></label></div>`;
-  }).join("")+'<button id="saveGoalsBtn" style="width:100%;margin-top:8px">目標を保存</button>';
-  $("saveGoalsBtn").onclick=saveGoals;
-  const recent=visits.slice().reverse().slice(0,50);
-  $("adminVisits").innerHTML=recent.map(v=>`<div>${esc(v.date||"日付不明")} ${esc(v.member||"")} ${esc(v.building||"")} <b>${esc(v.room)}</b> ${esc(visitLabel(v))}
-    <button class="delBtn" data-deladmin="${esc(v.clientId||v.id||"")}">削除</button></div>`).join("")||'<p class="small">記録なし</p>';
-  document.querySelectorAll("[data-deladmin]").forEach(el=>el.onclick=async()=>{
-    await deleteVisit(el.dataset.deladmin);renderAdmin();
-  });
-}
-async function saveSettings(){
-  saveLocal();cacheSnapshot();
-  if(!SHARED)return;
-  if(!dbReady){$("adminError").textContent="追加SQLが未実行のため、設定はこの端末にだけ保存されました。";return;}
-  try{
-    await sbJson("/rest/v1/app_settings",{method:"POST",
-      headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-      body:JSON.stringify({key:"app",value:settings,updated_at:new Date().toISOString()})});
-    $("adminError").textContent="";
-  }catch(e){$("adminError").textContent="設定の保存に失敗しました: "+e.message;}
-}
-$("notifyStartScope").onchange=e=>{
-  settings.notifications=Object.assign({},DEFAULT_NOTIFY,settings.notifications||{},{startScope:e.target.value});
-  saveSettings();
-};
-$("notifyContractScope").onchange=e=>{
-  settings.notifications=Object.assign({},DEFAULT_NOTIFY,settings.notifications||{},{contractScope:e.target.value});
-  saveSettings();
-};
-$("presenceVisibility").onchange=e=>{
-  settings.presenceVisibility=e.target.value;
-  $("presenceTab").classList.toggle("hidden",!presenceTabVisible());
-  saveSettings();
-};
-function saveGoals(){
-  const goals={};
-  document.querySelectorAll("[data-goal-visits]").forEach(el=>{
-    const name=el.dataset.goalVisits;
-    const gains=document.querySelector('[data-goal-gains="'+CSS.escape(name)+'"]');
-    goals[name]={visits:+el.value||0,gains:gains?+gains.value||0:0};
-  });
-  settings.goals=goals;
-  saveSettings();
-  alert("月目標を保存しました");
-}
-async function updateMember(id,patch){
-  $("adminError").textContent="";
-  try{
-    const rows=await sbJson("/rest/v1/members?id=eq."+encodeURIComponent(id),{
-      method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(patch)});
-    if(!rows||!rows[0])throw new Error("更新されませんでした（権限を確認してください）");
-    members=members.map(m=>String(m.id)===String(id)?rows[0]:m);
-    renderAdmin();
-  }catch(e){$("adminError").textContent="更新に失敗しました: "+e.message;renderAdmin();}
-}
-$("addMemberBtn").onclick=async()=>{
-  const id=$("newMemberId").value.trim(),name=$("newMemberName").value.trim(),role=$("newMemberRole").value;
-  $("adminError").textContent="";
-  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){$("adminError").textContent="UUIDの形が違います。SupabaseのUsers画面からコピーしてください。";return;}
-  if(!name){$("adminError").textContent="名前を入れてください。";return;}
-  if(members.some(m=>String(m.id)===id)){$("adminError").textContent="その人は既に登録されています。";return;}
-  try{
-    const rows=await sbJson("/rest/v1/members",{method:"POST",headers:{"Prefer":"return=representation"},
-      body:JSON.stringify({id:id,name:name,role:role,active:true})});
-    if(rows&&rows[0])members.push(rows[0]);
-    $("newMemberId").value="";$("newMemberName").value="";
-    renderAdmin();
-  }catch(e){$("adminError").textContent="登録に失敗しました: "+e.message;}
-};
-function switchTab(tab,keepDetail){
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("sel",x.dataset.tab===tab));
-  $("listView").classList.toggle("hidden",tab!=="list"||!!keepDetail&&current&&!$("detailView").classList.contains("hidden"));
-  if(!keepDetail)$("detailView").classList.add("hidden");
-  $("presenceView").classList.toggle("hidden",tab!=="presence");
-  $("revisitView").classList.toggle("hidden",tab!=="revisit");
-  $("statsView").classList.toggle("hidden",tab!=="stats");
-  $("adminView").classList.toggle("hidden",tab!=="admin");
-  $("searchRow").classList.toggle("hidden",tab!=="list");
-  if(tab==="stats")renderStats();
-  if(tab==="admin")renderAdmin();
-  if(tab==="presence")renderPresence();
-  if(tab==="revisit")renderRevisit();
-  if(tab==="list"&&!keepDetail)renderList();
-  window.scrollTo(0,0);
-}
-document.querySelectorAll("#tabs button").forEach(el=>el.onclick=()=>switchTab(el.dataset.tab,false));
-$("statsPeriod").onchange=renderStats;
-
-
-// ---- プッシュ通知（ホーム画面追加＋許可が前提。未設定でも本体は動く） ----
-const VAPID_PUBLIC_KEY=String(CONFIG.vapidPublicKey||"");
-function isStandalone(){
-  return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
-    ||window.navigator.standalone===true;
-}
-function isIOS(){
-  return /iPhone|iPad|iPod/.test(navigator.userAgent)
-    ||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-}
-function urlBase64ToUint8Array(base64String){
-  const padding="=".repeat((4-base64String.length%4)%4);
-  const base64=(base64String+padding).replace(/-/g,"+").replace(/_/g,"/");
-  const raw=atob(base64);
-  const out=new Uint8Array(raw.length);
-  for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
-  return out;
-}
-function arrayBufferToBase64Url(buf){
-  const bytes=new Uint8Array(buf);let s="";
-  bytes.forEach(b=>{s+=String.fromCharCode(b);});
-  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-async function currentSubscription(){
-  if(!("serviceWorker" in navigator)||!("PushManager" in window))return null;
-  try{
-    const reg=await navigator.serviceWorker.ready;
-    return await reg.pushManager.getSubscription();
-  }catch(e){return null;}
-}
-async function refreshPushState(){
-  if(!SHARED){pushState="unsupported";return pushState;}
-  if(!VAPID_PUBLIC_KEY){pushState="no-key";return pushState;}
-  if(isIOS()&&!isStandalone()){pushState="needs-home";return pushState;}
-  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
-    pushState="unsupported";return pushState;
-  }
-  if(Notification.permission==="denied"){pushState="denied";return pushState;}
-  const sub=await currentSubscription();
-  pushState=(Notification.permission==="granted"&&sub)?"on":"needs-permission";
-  return pushState;
-}
-async function renderNotifyUI(){
-  const card=$("notifyCard"),banner=$("notifyBanner");
-  if(!SHARED||!profile){card.classList.add("hidden");banner.classList.add("hidden");return;}
-  card.classList.remove("hidden");
-  $("prefAppt").checked=!!notifyPrefs.appt;
-  $("prefStart").checked=!!notifyPrefs.start;
-  $("prefContract").checked=!!notifyPrefs.contract;
-  $("prefGoal").checked=!!notifyPrefs.goal;
-  await refreshPushState();
-  const onBtn=$("notifyOnBtn"),testBtn=$("notifyTestBtn"),status=$("notifyStatus");
-  onBtn.classList.add("hidden");testBtn.classList.add("hidden");
-  banner.classList.add("hidden");banner.innerHTML="";
-  if(pushState==="on"){
-    status.textContent="通知はONです。この端末に届きます。";
-    testBtn.classList.remove("hidden");
-  }else if(pushState==="needs-home"){
-    status.textContent="通知を受け取るには、ホーム画面に追加したアイコンから開いてください。";
-    banner.innerHTML="<b>通知をONにしてください。</b><br>ホーム画面から開いてください（Safariの共有ボタン →「ホーム画面に追加」→ 追加したアイコンから開く）。開いたら「通知をONにする」ボタンが出ます。";
-    banner.classList.remove("hidden");
-  }else if(pushState==="needs-permission"){
-    status.textContent="通知はまだONになっていません。";
-    onBtn.classList.remove("hidden");
-    banner.innerHTML="<b>通知をONにしてください。</b> ";
-    const b=document.createElement("button");
-    b.textContent="通知をONにする";b.className="primary";
-    b.onclick=enablePush;
-    banner.appendChild(b);
-    banner.classList.remove("hidden");
-  }else if(pushState==="denied"){
-    status.textContent="通知が許可されていません。iPhoneの設定 → 通知 → 訪販記録（またはホーム画面アプリの設定）で許可してください。";
-    banner.textContent="通知が許可されていません。iPhoneの設定から通知を許可してください。";
-    banner.classList.remove("hidden");
-  }else if(pushState==="no-key"){
-    status.textContent=isAdmin()
-      ?"通知の送信設定が未完了です（config.jsのvapidPublicKeyと、Supabase側のEdge Function・鍵設定が必要です）。READMEの通知設定の段取りを見てください。"
-      :"通知の送信設定が未完了です。管理者に確認してください。";
-  }else{
-    status.textContent="この端末・ブラウザではプッシュ通知が使えません。iPhoneはホーム画面に追加したアイコンから開いてください。";
-  }
-}
-async function enablePush(){
-  try{
-    if(!VAPID_PUBLIC_KEY){alert("通知の送信設定が未完了です（公開鍵が未設定）。");return;}
-    const reg=await navigator.serviceWorker.register("sw.js");
-    await navigator.serviceWorker.ready;
-    const perm=await Notification.requestPermission();
-    if(perm!=="granted"){await renderNotifyUI();return;}
-    let sub=await reg.pushManager.getSubscription();
-    if(!sub){
-      sub=await reg.pushManager.subscribe({
-        userVisibleOnly:true,
-        applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+  function routeOverlaps(date, buildingIds) {
+    const others = state.routes.filter(r => r.route_date === date
+      && String(r.member_id) !== String(myId()));
+    const out = [];
+    others.forEach(r => {
+      routeBuildingsOf(r.id).forEach(b => {
+        if (buildingIds.map(String).includes(String(b.id))) {
+          out.push({building: b, member: r.member_name, status: r.status});
+        }
       });
-    }
-    const json=sub.toJSON();
-    await sbJson("/rest/v1/push_subscriptions",{method:"POST",
-      headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-      body:JSON.stringify({member_id:myId(),endpoint:sub.endpoint,
-        p256dh:json.keys.p256dh,auth:json.keys.auth,
-        user_agent:navigator.userAgent,updated_at:new Date().toISOString()})});
-    await renderNotifyUI();
-    alert("通知をONにしました。");
-  }catch(e){
-    alert("通知をONにできませんでした: "+e.message+"\nホーム画面のアイコンから開いているか、追加SQL（push_subscriptions）が実行済みか確認してください。");
-    renderNotifyUI();
-  }
-}
-$("notifyOnBtn").onclick=enablePush;
-$("notifyTestBtn").onclick=async()=>{
-  try{
-    const r=await callNotifyFunction({type:"test"});
-    alert("テスト通知を送りました（送信先 "+(r&&r.sent!=null?r.sent:"?")+"件）。届かない場合はEdge Functionと鍵設定を確認してください。");
-  }catch(e){alert("テスト通知に失敗しました: "+e.message);}
-};
-async function saveNotifyPrefs(){
-  notifyPrefs={appt:$("prefAppt").checked,start:$("prefStart").checked,
-    contract:$("prefContract").checked,goal:$("prefGoal").checked};
-  if(!SHARED||!myId())return;
-  try{
-    await sbJson("/rest/v1/notification_prefs",{method:"POST",
-      headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-      body:JSON.stringify(Object.assign({member_id:myId(),updated_at:new Date().toISOString()},notifyPrefs))});
-  }catch(e){/* 通知用テーブル未作成でも本体は止めない */}
-}
-["prefAppt","prefStart","prefContract","prefGoal"].forEach(id=>{$(id).onchange=saveNotifyPrefs;});
-
-// 通知イベントは端末に貯めて送る（オフラインでも落とさない。送信対象の判定はサーバー側）
-let notifyQueue=[];
-try{notifyQueue=JSON.parse(localStorage.getItem("hohan_notify_queue")||"[]");}catch(e){notifyQueue=[];}
-function saveNotifyQueue(){try{localStorage.setItem("hohan_notify_queue",JSON.stringify(notifyQueue));}catch(e){}}
-function queueNotifyEvent(ev){
-  if(!SHARED)return;
-  notifyQueue.push(Object.assign({at:new Date().toISOString()},ev));
-  saveNotifyQueue();
-  flushNotifyQueue();
-}
-async function callNotifyFunction(payload){
-  return sbJson("/functions/v1/smooth-service",{method:"POST",body:JSON.stringify(payload)});
-}
-let notifyFlushing=false;
-async function flushNotifyQueue(){
-  if(!SHARED||notifyFlushing||!notifyQueue.length||!session||!VAPID_PUBLIC_KEY)return;
-  notifyFlushing=true;
-  try{
-    while(notifyQueue.length){
-      try{
-        await callNotifyFunction(notifyQueue[0]);
-        notifyQueue.shift();saveNotifyQueue();
-      }catch(e){
-        // 送信基盤が未設定（404等）なら貯め続けず捨てる。本体の記録には影響させない
-        if(e.status===404||e.status===400||e.status===401||e.status===403){
-          notifyQueue.shift();saveNotifyQueue();
-        }else break;
-      }
-    }
-  }finally{notifyFlushing=false;}
-}
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-}
-
-// ---- CSV ----
-$("exportBtn").onclick=()=>{
-  const head=["訪問日","担当者","マンション名","棟ID","部屋番号","結果コード","結果","メモ","詳細","主権/副主権","アポ日付","アポ時間帯","セッションID","セッション総戸数","セッション締め済み"];
-  const sMap=new Map(sessions.map(s=>[s.id,s]));
-  const lines=[head.join(",")].concat(visits.map(v=>{
-    const s=v.sessionId?sMap.get(v.sessionId):null;
-    return [v.date||"",v.member||"",v.building||"",v.buildingId||"",v.room,v.code,visitLabel(v),v.memo||"",
-      detailOf(v),authorityOf(v),v.apptDate||"",v.apptSlot||"",v.sessionId||"",
-      s&&s.totalVisited!=null?s.totalVisited:"",s?(s.closed?"1":"0"):""]
-      .map(x=>`"${String(x).replaceAll('"','""')}"`).join(",");
-  }));
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"}));
-  a.download="訪問記録.csv";a.click();
-};
-function parseCsv(text){
-  const rows=[];let row=[],cell="",inQ=false;
-  text=text.replace(/^\ufeff/,"");
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(inQ){
-      if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else inQ=false;}
-      else cell+=c;
-    }else if(c==='"')inQ=true;
-    else if(c===","){row.push(cell);cell="";}
-    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);cell="";rows.push(row);row=[];}
-    else cell+=c;
-  }
-  if(cell!==""||row.length){row.push(cell);rows.push(row);}
-  return rows.filter(r=>r.some(x=>x!==""));
-}
-$("importFile").onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    const rows=parseCsv(await file.text()).slice(1);
-    const items=rows.filter(c=>c.length>=6).map(c=>({
-      date:c[0],member:c[1],building:c[2],buildingId:c[3],room:c[4],code:+c[5],
-      status:c[6]||"",memo:c[7]||"",detail:c[8]||"",authority:c[9]||"",
-      apptDate:c[10]||"",apptSlot:c[11]||"",sessionId:c[12]||null,
-      sessionTotal:c[13]===""||c[13]==null?null:+c[13],sessionClosed:c[14]==="1"
-    })).filter(v=>v.room&&v.code>=1&&v.code<=7);
-    // セッション情報も復元する（総戸数・締め済みが入っている分だけ）
-    const sMap=new Map();
-    items.forEach(v=>{
-      if(v.sessionId&&!sMap.has(v.sessionId)){
-        sMap.set(v.sessionId,{id:v.sessionId,member:v.member,memberId:myId(),
-          buildingId:v.buildingId,building:v.building,
-          startedAt:(v.date||todayStr())+"T00:00:00",endedAt:null,
-          totalVisited:v.sessionTotal,closed:v.sessionClosed});
-      }
     });
-    sMap.forEach(s=>{if(!sessions.some(x=>x.id===s.id))sessions.push(s);});
-    if(SHARED){
-      if(!confirm(items.length+"件を共有データベースに登録します。よろしいですか？"))return;
-      for(const s of sMap.values())persistSession(s.id);
-      for(let i=0;i<items.length;i+=500){
-        const chunk=items.slice(i,i+500).map(v=>visitPayload(Object.assign({},v,{clientId:newId()})));
-        try{
-          await sbJson("/rest/v1/visits",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(chunk)});
-        }catch(err){
-          const legacy=chunk.map(p=>({visited_on:p.visited_on,member_id:p.member_id,member_name:p.member_name,
-            building_id:p.building_id,building_name:p.building_name,room:p.room,code:p.code,status:p.status,memo:p.memo}));
-          await sbJson("/rest/v1/visits",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(legacy)});
-        }
-      }
-      await loadShared();
-    }else{
-      visits.push.apply(visits,items);saveLocal();
-    }
-    renderList();if(current)renderDetail();
-    alert(items.length+"件を読み込みました");
-  }catch(err){
-    alert("読み込みに失敗しました: "+err.message);
-  }finally{e.target.value="";}
-};
+    return out;
+  }
+  async function loadAudit() {
+    state.audit = await Api.fetchAll("audit_log", "select=*&order=created_at.desc&limit=200")
+      .catch(() => Api.json("/rest/v1/audit_log?select=*&order=created_at.desc&limit=200"));
+    return state.audit;
+  }
+  return {state, todayStr, newId, myId, myName, isAdmin, norm, buildingById,
+    load, restoreCache, cacheSnapshot, buildingVisits, roomState, targetUnits, skipSetFor,
+    search, latestByRoom, myGoal, eligibleData, monthContracts, ranking, todayVisits,
+    routeBuildingsOf, myRoute, routeOverlaps, loadDraft, saveDraft, confirmRoute,
+    addVisit, deleteVisit, patchVisit, visitPayload, syncQueue, flushNotify,
+    startSession, sessionCount, closeSession, abandonSession, updatePresence,
+    refreshPresence, saveSettings, saveGoal, saveNote, reviveRoom, loadAudit, rebuildIndex};
+})();
+</script>
+<script>
+"use strict";
+/* ============================================================
+   画面層（表示と操作。データの読み書きは Store 経由）
+   ============================================================ */
+(() => {
+  const D = Domain, S = Store, st = S.state;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+    c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const VIEWS = ["homeView","propertyView","detailView","revisitView","statsView","goalsView","panelView"];
+  let tab = "home";
+  let current = null;               // 開いている棟
+  const filters = {al: false, wifi: false};
+  let routeDate = S.todayStr();
+  let draftIds = [];
+  let pushState = "unknown";
 
-// ---- 招待・再設定メールのリンク受け取り ----
-function showSetPassword(){
-  $("loginView").classList.add("hidden");
-  $("listView").classList.add("hidden");
-  $("detailView").classList.add("hidden");
-  $("searchRow").classList.add("hidden");
-  $("reloadBtn").classList.add("hidden");
-  $("logoutBtn").classList.add("hidden");
-  $("setPasswordView").classList.remove("hidden");
-}
-$("setPasswordBtn").onclick=async()=>{
-  const pw=$("newPassword").value;
-  $("setPasswordError").textContent="";
-  if(pw.length<6){$("setPasswordError").textContent="パスワードは6文字以上にしてください。";return;}
-  if(pw!==$("newPassword2").value){$("setPasswordError").textContent="2つのパスワードが一致しません。";return;}
-  $("setPasswordBtn").disabled=true;
-  try{
-    await sbJson("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:pw})});
-    localStorage.setItem("hohan_session",JSON.stringify(session));
-    history.replaceState(null,"",location.pathname+location.search);
-    $("newPassword").value="";$("newPassword2").value="";
-    await enterShared();
-  }catch(e){
-    $("setPasswordError").textContent="設定に失敗しました: "+e.message;
-  }finally{$("setPasswordBtn").disabled=false;}
-};
-async function handleAuthRedirect(){
-  const hash=new URLSearchParams(location.hash.replace(/^#/,""));
-  const err=hash.get("error_description")||hash.get("error");
-  if(err){history.replaceState(null,"",location.pathname+location.search);showLogin("リンクが使えませんでした: "+err+"。管理者に招待を送り直してもらってください。");return true;}
-  const token=hash.get("access_token");
-  if(!token)return false;
-  session={access_token:token,refresh_token:hash.get("refresh_token")||"",user:null};
-  try{
-    session.user=await sbJson("/auth/v1/user");
-  }catch(e){
-    session=null;
-    history.replaceState(null,"",location.pathname+location.search);
-    showLogin("リンクの確認に失敗しました: "+e.message+"。管理者に招待を送り直してもらってください。");
+  function showOnly(id) {
+    VIEWS.forEach(v => $(v).classList.toggle("hidden", v !== id));
+    $("loginView").classList.add("hidden");
+    $("setPasswordView").classList.add("hidden");
+  }
+  function switchTab(next) {
+    tab = next;
+    document.querySelectorAll("#tabs button").forEach(x =>
+      x.classList.toggle("sel", x.dataset.tab === next));
+    current = null;
+    if (next === "home") { showOnly("homeView"); renderHome(); }
+    if (next === "property") { showOnly("propertyView"); renderSearch(); renderRoute(); }
+    if (next === "revisit") { showOnly("revisitView"); renderRevisit(); }
+    if (next === "stats") { showOnly("statsView"); renderStats(); }
+    if (next === "goals") { showOnly("goalsView"); renderGoals(); }
+    window.scrollTo(0, 0);
+  }
+  function notice(html) {
+    const n = $("notice");
+    if (!html) { n.classList.add("hidden"); n.innerHTML = ""; return; }
+    n.innerHTML = html; n.classList.remove("hidden");
+  }
+  function updateNotice() {
+    if (st.offline) {
+      notice("オフラインのため端末のデータで表示しています。記録は同期待ちに入ります。");
+    } else if (!st.v2Ready) {
+      notice("v2の追加SQLがまだ実行されていません。ルート・目標・物件メモ・変更履歴は使えません。");
+    } else if (pushState === "needs-home") {
+      notice("<b>通知をONにしてください。</b>ホーム画面から開いてください（共有ボタン →「ホーム画面に追加」）。");
+    } else if (pushState === "needs-permission") {
+      notice("<b>通知をONにしてください。</b><button class=\"primary\" id=\"noticeOnBtn\">通知をONにする</button>");
+      const b = $("noticeOnBtn"); if (b) b.onclick = enablePush;
+    } else if (pushState === "denied") {
+      notice("通知が許可されていません。iPhoneの設定から通知を許可してください。");
+    } else notice("");
+  }
+  function fmtTime(iso) {
+    if (!iso) return "-";
+    const d = new Date(iso);
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function visitLabel(v) {
+    const det = D.detailOf(v), auth = D.authorityOf(v);
+    let s = det;
+    if (auth && !["不在","インターホンアウト","未設"].includes(det)) s = auth + "・" + det;
+    if (det === "アポ" && v.apptDate) s += "（" + v.apptDate + (v.apptSlot ? " " + v.apptSlot : "") + "）";
+    if (v.contractStatus === "cancelled") s += "・キャンセル済み";
+    return s;
+  }
+  function buildingMeta(b) {
+    const ex = S.roomState(b).filter(r => r.exclude).length;
+    return `${esc(b.total == null ? "-" : b.total)}戸・申込${esc(b.applied || 0)}・導入${esc(b.intro || "-")}`
+      + `<span class="tag">オートロック ${esc(b.al || "未確認")}</span>`
+      + `<span class="tag">無料Wi-Fi ${esc(b.wifi || "未確認")}</span>`
+      + `<span class="tag">除外 ${ex}部屋</span>`
+      + (parseInt(b.total, 10) ? `<span class="tag accent">対象 約${S.targetUnits(b)}戸</span>` : "");
+  }
+
+  /* ---------- ホーム ---------- */
+  function apptRows(list, withOutcome) {
+    if (!list.length) return '<p class="small">アポはありません。</p>';
+    const today = S.todayStr();
+    return '<div class="list">' + list.map(v => {
+      const overdue = D.isApptOverdue(v, today);
+      return `<div class="histRow"><div class="grow">
+        <b>${esc(v.building || "")} ${esc(v.room)}号室</b>
+        ${overdue ? '<span class="tag warn">期限切れ</span>' : ""}
+        <div class="small">${esc(v.apptDate || "")} ${esc(v.apptSlot || "")}・${esc(v.member || "")} ${esc(v.memo || "")}</div></div>
+        ${withOutcome ? `<button data-appt-contract="${esc(v.clientId || v.id)}">契約</button>
+        <button data-appt-failed="${esc(v.clientId || v.id)}">無理</button>` : ""}
+      </div>`;
+    }).join("") + "</div>";
+  }
+  function bindApptOutcomes(root) {
+    root.querySelectorAll("[data-appt-contract]").forEach(el =>
+      el.onclick = () => apptOutcome(el.dataset.apptContract, "contract"));
+    root.querySelectorAll("[data-appt-failed]").forEach(el =>
+      el.onclick = () => apptOutcome(el.dataset.apptFailed, "failed"));
+  }
+  async function apptOutcome(key, outcome) {
+    const v = st.visits.find(x => String(x.clientId || x.id) === String(key));
+    if (!v) return;
+    const label = outcome === "contract" ? "契約" : "無理だった";
+    if (!confirm(`${v.building} ${v.room}号室のアポを「${label}」にしますか？`)) return;
+    try {
+      if (outcome === "contract") {
+        await S.patchVisit(v,
+          {detail: "契約（アポ）", code: 6, status: "契約（アポ）",
+           contract_status: "active", appt_outcome: "contract"},
+          {detail: "契約（アポ）", code: 6, status: "契約（アポ）",
+           contractStatus: "active", apptOutcome: "contract"});
+        S.flushNotify();
+      } else {
+        await S.patchVisit(v,
+          {detail: "拒否", code: 3, status: "拒否", appt_outcome: "failed"},
+          {detail: "拒否", code: 3, status: "拒否", apptOutcome: "failed"});
+      }
+      renderHome(); if (tab === "revisit") renderRevisit();
+    } catch (e) { alert("変更に失敗しました: " + e.message); }
+  }
+  function rankingHtml(limit) {
+    const rows = S.ranking().slice(0, limit || 99);
+    if (!rows.length) return '<p class="small">今月の契約はまだありません。</p>';
+    return rows.map((r, i) =>
+      `<div class="rankRow${r.name === S.myName() ? " me" : ""}">
+       <span class="no">${i + 1}</span><span class="nm">${esc(r.name)}</span>
+       <span class="ct">${r.count}</span><span class="small">件</span></div>`).join("");
+  }
+  function contractsHtml() {
+    const list = st.visits.filter(v => D.isContract(v)
+      && (S.isAdmin() || String(v.memberId) === String(S.myId())))
+      .slice().reverse();
+    if (!list.length) return '<p class="small">契約はまだありません。</p>';
+    return '<div class="list">' + list.map(v => {
+      const b = S.buildingById.get(String(v.buildingId));
+      const cancelled = v.contractStatus === "cancelled";
+      return `<div class="histRow"><div class="grow">
+        <div class="contractName">${esc(v.building || "")}</div>
+        <div class="small">${esc(v.room)}号室・${esc(b ? b.addr : "")}・${esc(v.date || "")}・${esc(v.member || "")}
+        ${cancelled ? '<span class="tag warn">キャンセル済み</span>' : '<span class="tag accent">契約中</span>'}</div></div>
+        <button data-contract-toggle="${esc(v.clientId || v.id)}">${cancelled ? "契約中に戻す" : "キャンセルにする"}</button>
+      </div>`;
+    }).join("") + "</div>";
+  }
+  function bindContracts(root) {
+    root.querySelectorAll("[data-contract-toggle]").forEach(el =>
+      el.onclick = async () => {
+        const v = st.visits.find(x => String(x.clientId || x.id) === String(el.dataset.contractToggle));
+        if (!v) return;
+        const next = v.contractStatus === "cancelled" ? "active" : "cancelled";
+        if (!confirm(`${v.building} ${v.room}号室を${next === "cancelled" ? "キャンセル済み" : "契約中"}にしますか？`)) return;
+        try {
+          await S.patchVisit(v, {contract_status: next}, {contractStatus: next});
+          renderHome();
+        } catch (e) { alert("変更に失敗しました: " + e.message); }
+      });
+  }
+  async function renderHome() {
+    const goal = S.myGoal();
+    const all = S.eligibleData(S.myId(), null);
+    const sum = D.summarize(all.sessions, all.visits);
+    const cancel = D.cancelRate(st.visits.filter(v => String(v.memberId) === String(S.myId())));
+    const visitGoal = D.derivedVisitGoal(goal.monthlyContracts, sum.visitsPerContract);
+    const monthGain = S.monthContracts(S.myId());
+    const gainPct = goal.monthlyContracts
+      ? Math.min(100, Math.round(monthGain / goal.monthlyContracts * 100)) : 0;
+    const today = S.todayStr();
+    const myAppts = S.latestByRoom()
+      .filter(v => D.detailOf(v) === "アポ" && String(v.memberId) === String(S.myId()))
+      .sort((a, b) => D.apptSortKey(a) < D.apptSortKey(b) ? -1 : 1);
+    const todayRoutes = st.routes.filter(r => r.route_date === today && r.status === "confirmed");
+    const routeHtml = todayRoutes.length ? '<div class="list">' + todayRoutes.map(r =>
+      `<div class="histRow"><div class="grow"><b>${esc(r.member_name)}</b>
+       <div class="small">${S.routeBuildingsOf(r.id).map(b => esc(b.name)).join("、") || "棟なし"}</div></div></div>`
+    ).join("") + "</div>" : '<p class="small">今日のルートはまだ確定していません。</p>';
+
+    $("homeView").innerHTML = `
+    <div class="hero">
+      <div><div class="num">${S.todayVisits()}</div><div class="cap">今日の訪問数</div>
+        <div class="goal">今月の訪問数目標 <b>${visitGoal == null ? "∞" : visitGoal}</b></div></div>
+      <div><div class="num">${monthGain}</div><div class="cap">今月の契約数</div>
+        <div class="goal">目標 ${goal.monthlyContracts || "-"}件${goal.monthlyContracts ? `（${gainPct}%）` : ""}</div>
+        ${goal.monthlyContracts ? `<div class="progress"><div style="width:${gainPct}%"></div></div>` : ""}</div>
+    </div>
+    <div class="metrics">
+      <div><div class="num">${sum.gainPerContact}</div><div class="cap">接触に対する契約率</div></div>
+      <div><div class="num">${cancel.rate == null ? "-" : cancel.rate + "%"}</div>
+        <div class="cap">キャンセル率${goal.cancelRateLimit != null ? "（上限" + goal.cancelRateLimit + "%）" : ""}</div></div>
+      <div><div class="num">${sum.visitsPerContract == null ? "∞" : sum.visitsPerContract}</div>
+        <div class="cap">1件当たりの訪問数</div></div>
+    </div>
+    <h2>今日のルート</h2>${routeHtml}
+    <h2>アポ</h2><div id="homeAppts">${apptRows(myAppts, true)}</div>
+    <h2>稼働中</h2><div id="homePresence"><p class="small">読み込み中…</p></div>
+    <h2>今月の契約ランキング</h2>${rankingHtml(5)}
+    <h2>契約済み</h2><div id="homeContracts">${contractsHtml()}</div>`;
+    bindApptOutcomes($("homeView"));
+    bindContracts($("homeView"));
+    renderPresenceInto($("homePresence"));
+  }
+  async function renderPresenceInto(el) {
+    if (!el) return;
+    const rows = await S.refreshPresence();
+    const now = Date.now();
+    const alive = rows.filter(r => {
+      const t = new Date(r.last_record_at || r.started_at || 0).getTime();
+      return t && now - t < 60 * 60 * 1000;
+    });
+    const visible = S.isAdmin() || st.settings.presenceVisibility === "all";
+    const shown = visible ? alive : alive.filter(r => String(r.member_id) === String(S.myId()));
+    if (!shown.length) { el.innerHTML = '<p class="small">今稼働中のメンバーはいません。</p>'; return; }
+    const byBuilding = {};
+    shown.forEach(r => {
+      const k = r.building_name || "不明";
+      (byBuilding[k] = byBuilding[k] || []).push(r);
+    });
+    el.innerHTML = '<div class="list">' + Object.entries(byBuilding).map(([name, list]) =>
+      `<div class="histRow"><div class="grow"><b>${esc(name)}</b>` +
+      list.map(r => `<div class="small">${esc(r.member_name || "")}・開始 ${fmtTime(r.started_at)}・最後の記録 ${fmtTime(r.last_record_at)}・${esc(r.record_count || 0)}件</div>`).join("") +
+      "</div></div>").join("") + "</div>";
+  }
+
+  /* ---------- 物件・検索・ルート選定 ---------- */
+  function renderSearch() {
+    const q = $("q").value;
+    const list = S.search(q, filters);
+    const box = $("searchResults");
+    if (!q.trim() && !filters.al && !filters.wifi) { box.innerHTML = ""; return; }
+    if (!list.length) { box.innerHTML = '<p class="small">見つかりませんでした。</p>'; return; }
+    box.innerHTML = `<p class="small">${list.length}棟${list.length > 50 ? "（先頭50棟）" : ""}</p>
+    <div class="list">` + list.slice(0, 50).map(b => {
+      const inDraft = draftIds.map(String).includes(String(b.id));
+      return `<div class="histRow"><button class="item grow" data-open="${esc(b.id)}" style="border:0;padding:4px 2px">
+        <div class="name">${esc(b.name)}</div>
+        <div class="sub">${esc(b.addr)}</div>
+        <div class="meta">${buildingMeta(b)}</div></button>
+        <button data-route-add="${esc(b.id)}" ${inDraft ? "disabled" : ""}>${inDraft ? "追加済み" : "ルートに追加"}</button>
+      </div>`;
+    }).join("") + "</div>";
+    box.querySelectorAll("[data-open]").forEach(el =>
+      el.onclick = () => openBuilding(el.dataset.open));
+    box.querySelectorAll("[data-route-add]").forEach(el =>
+      el.onclick = () => {
+        if (!draftIds.map(String).includes(String(el.dataset.routeAdd))) {
+          draftIds.push(el.dataset.routeAdd);
+          S.saveDraft(routeDate, draftIds);
+        }
+        renderSearch(); renderRoute();
+      });
+  }
+  function renderRoute() {
+    const buildings = draftIds.map(id => S.buildingById.get(String(id))).filter(Boolean);
+    const sum = D.routeSummary(buildings, b => S.targetUnits(b));
+    const overlaps = S.routeOverlaps(routeDate, draftIds);
+    const confirmed = S.myRoute(routeDate, "confirmed");
+    $("routeBox").innerHTML = `
+    <h2>ルート選定</h2>
+    <label>日付</label>
+    <input id="routeDate" type="date" value="${esc(routeDate)}">
+    ${confirmed ? `<p class="small">この日は確定済みです（${S.routeBuildingsOf(confirmed.id).map(b => esc(b.name)).join("、")}）。下で選び直して確定すると置き換わります。</p>` : ""}
+    ${buildings.length ? `<div class="list">` + buildings.map((b, i) =>
+      `<div class="histRow"><div class="grow"><b>${i + 1}. ${esc(b.name)}</b>
+       <div class="small">${esc(b.addr)}・対象 約${S.targetUnits(b)}戸</div></div>
+       <button data-route-remove="${esc(b.id)}">外す</button></div>`).join("") + "</div>"
+      : '<p class="small">検索結果から「ルートに追加」で棟を選んでください。</p>'}
+    ${overlaps.length ? `<div class="notice">${overlaps.map(o =>
+      `「${esc(o.building.name)}」は${esc(o.member)}さんも${o.status === "confirmed" ? "確定済み" : "予定"}に入れています。`).join("<br>")}</div>` : ""}
+    ${buildings.length ? `
+    <div class="routeSummary">
+      <div class="nums">
+        <div><b>${sum.count}</b><span>棟数</span></div>
+        <div><b>${sum.target}</b><span>回れる総戸数</span></div>
+        <div><b>${sum.autoLock}</b><span>オートロックあり</span></div>
+        <div><b>${sum.freeWifi}</b><span>無料Wi-Fiあり</span></div>
+      </div>
+      <div class="small" style="margin-top:10px">${sum.addresses.map(esc).join("<br>")}</div>
+    </div>
+    <button class="primary" id="routeConfirm" style="width:100%;padding:14px">このルートで確定する</button>` : ""}`;
+    $("routeDate").onchange = e => {
+      routeDate = e.target.value || S.todayStr();
+      draftIds = S.loadDraft(routeDate);
+      renderSearch(); renderRoute();
+    };
+    $("routeBox").querySelectorAll("[data-route-remove]").forEach(el =>
+      el.onclick = () => {
+        draftIds = draftIds.filter(id => String(id) !== String(el.dataset.routeRemove));
+        S.saveDraft(routeDate, draftIds);
+        renderSearch(); renderRoute();
+      });
+    const btn = $("routeConfirm");
+    if (btn) btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        await S.confirmRoute(routeDate, draftIds);
+        draftIds = [];
+        alert("ルートを確定しました。他のメンバーからも見えます。");
+        renderSearch(); renderRoute();
+      } catch (e) {
+        alert("確定に失敗しました: " + e.message + "\nv2の追加SQLが実行済みか確認してください。");
+        btn.disabled = false;
+      }
+    };
+  }
+
+  /* ---------- 棟詳細・入力 ---------- */
+  function openBuilding(id) {
+    const next = S.buildingById.get(String(id));
+    if (!next) return;
+    if (st.activeSession && String(st.activeSession.buildingId) !== String(next.id)) {
+      const cnt = S.sessionCount();
+      if (confirm(`「${st.activeSession.building}」の回が締まっていません（記録${cnt}件）。\nOK＝総戸数${cnt}で締めてから移動／キャンセル＝締めずに移動（統計に入りません）`)) {
+        S.closeSession(cnt);
+      } else S.abandonSession();
+    }
+    current = next;
+    showOnly("detailView");
+    window.scrollTo(0, 0);
+    renderDetail();
+  }
+  function renderDetail() {
+    const b = current;
+    const rooms = S.roomState(b);
+    const ex = rooms.filter(r => r.exclude);
+    const follow = rooms.filter(r => !r.exclude);
+    const note = st.notes[String(b.id)];
+    const hist = S.buildingVisits(b).slice().reverse();
+    $("detailView").innerHTML = `
+    <button class="plain" id="backBtn">← 物件に戻る</button>
+    <div class="contractName" style="margin-top:6px">${esc(b.name)}</div>
+    <div class="sub small">${esc(b.addr)}</div>
+    <div class="meta">${buildingMeta(b)}</div>
+    <h2>次回回らない部屋（${ex.length}）</h2>
+    <div class="rooms">${ex.map(r =>
+      `<button class="room exclude" data-revive="${esc(r.room)}" ${r.installed ? "disabled" : ""}>${esc(r.room)}</button>`).join("")
+      || '<span class="small">なし</span>'}</div>
+    <p class="small">部屋をタップすると除外を復活できます（設置先は除く）。</p>
+    <h2>再訪・残す部屋（${follow.length}）</h2>
+    <div class="rooms">${follow.map(r => `<span class="room follow">${esc(r.room)}</span>`).join("")
+      || '<span class="small">なし</span>'}</div>
+    <h2>物件メモ</h2>
+    <textarea id="buildingNote" placeholder="現地で気づいたこと">${esc(note ? note.note : "")}</textarea>
+    ${note ? `<p class="small">${esc(note.updated_by_name || "")}・${esc(String(note.updated_at || "").slice(0, 16).replace("T", " "))}</p>` : ""}
+    <button id="saveNoteBtn" style="margin-top:8px">メモを保存</button>
+    <div id="inputCard"></div>
+    <h2>この棟の記録</h2>
+    <div class="list">${hist.map(v =>
+      `<div class="histRow"><div class="grow">${esc(v.date || "日付不明")} ${esc(v.member || "")}
+       <b>${esc(v.room)}号室</b> ${esc(visitLabel(v))} ${esc(v.memo || "")}
+       ${v.pending ? '<span class="tag warn">同期待ち</span>' : ""}</div>
+       ${(S.isAdmin() || String(v.memberId) === String(S.myId()))
+         ? `<button data-del="${esc(v.clientId || v.id || "")}">削除</button>` : ""}</div>`).join("")
+      || '<p class="small">記録なし</p>'}</div>`;
+    $("backBtn").onclick = () => {
+      if (st.activeSession && String(st.activeSession.buildingId) === String(b.id)) {
+        const cnt = S.sessionCount();
+        if (!confirm(`「${st.activeSession.building}」の回が締まっていません（記録${cnt}件）。\nOK＝総戸数${cnt}で締めて戻る／キャンセル＝この棟に留まる`)) return;
+        S.closeSession(cnt);
+      }
+      switchTab("property");
+    };
+    $("detailView").querySelectorAll("[data-revive]").forEach(el =>
+      el.onclick = async () => {
+        if (!confirm(el.dataset.revive + "号室の除外を復活しますか？次回から回る対象に戻ります。")) return;
+        try { await S.reviveRoom(b, el.dataset.revive); renderDetail(); }
+        catch (e) { alert("復活に失敗しました: " + e.message); }
+      });
+    $("saveNoteBtn").onclick = async () => {
+      try {
+        await S.saveNote(b, $("buildingNote").value.trim());
+        alert("メモを保存しました。");
+        renderDetail();
+      } catch (e) { alert("保存に失敗しました: " + e.message); }
+    };
+    $("detailView").querySelectorAll("[data-del]").forEach(el =>
+      el.onclick = async () => {
+        const v = st.visits.find(x => String(x.clientId || x.id) === String(el.dataset.del));
+        if (!v || !confirm(v.room + "号室の記録（" + visitLabel(v) + "）を削除しますか？")) return;
+        try { await S.deleteVisit(v); renderDetail(); }
+        catch (e) { alert("削除に失敗しました: " + e.message); }
+      });
+    renderInput();
+  }
+  function renderInput() {
+    const card = $("inputCard");
+    if (!card) return;
+    const b = current;
+    if (!st.activeSession || String(st.activeSession.buildingId) !== String(b.id)) {
+      card.innerHTML = `<h2>訪問を記録</h2>
+      ${st.activeSession ? `<p class="error">「${esc(st.activeSession.building)}」の回が締まっていません。ここで開始すると前の回は締めずに終わります。</p>` : ""}
+      <label>何階から始める？</label>
+      <div class="floorPick">${[1,2,3,4,5,6,7,8,9,10].map(f =>
+        `<button data-floor="${f}">${f}階</button>`).join("")}</div>
+      <div class="row"><input id="startFloor" type="number" min="1" max="60" value="1" inputmode="numeric">
+      <button class="primary" id="startBtn">この階の1号室から開始</button></div>`;
+      card.querySelectorAll("[data-floor]").forEach(el =>
+        el.onclick = () => { S.startSession(b, +el.dataset.floor); renderInput(); });
+      $("startBtn").onclick = () => {
+        S.startSession(b, Math.max(1, parseInt($("startFloor").value, 10) || 1));
+        renderInput();
+      };
+      return;
+    }
+    const s = st.activeSession;
+    const room = D.roomNumber(s.floor, s.seq);
+    const stage2 = s.stage === 2;
+    card.innerHTML = `
+    <h2>訪問を記録（この回 ${S.sessionCount()}件）
+      <button class="plain" id="undoBtn" ${st.undoStack.length ? "" : "disabled"}>戻す</button></h2>
+    <div class="bigRoom">${esc(room)}<span>号室</span></div>
+    <div class="floorLabel">${s.floor}階</div>
+    <div class="${stage2 ? "hidden" : ""}">
+      <div class="resultGrid">
+        <button data-detail="不在">不在</button>
+        <button data-detail="インターホンアウト">インターホンアウト</button>
+        <button data-detail="未設">未設</button>
+        <button data-detail="__face" class="faceBtn">対面した</button>
+      </div>
+    </div>
+    <div class="${stage2 ? "" : "hidden"}">
+      <div class="authRow">
+        <button data-auth="主権" class="${s.authority === "主権" ? "sel" : ""}">主権</button>
+        <button data-auth="副主権" class="${s.authority === "副主権" ? "sel" : ""}">副主権</button>
+      </div>
+      <div class="resultGrid">
+        <button data-detail="拒否">拒否</button>
+        <button data-detail="商談（外）">商談（外）</button>
+        <button data-detail="商談（中）">商談（中）</button>
+        <button data-detail="再訪">再訪</button>
+        <button data-detail="アポ">アポ</button>
+        <button data-detail="契約（即決）">契約（即決）</button>
+        <button data-detail="契約（アポ）">契約（アポ）</button>
+        <button data-detail="__back">← 戻る</button>
+      </div>
+      <div class="${s.pendingAppt ? "" : "hidden"}">
+        <label>アポの日付</label>
+        <input id="apptDate" type="date" value="${esc(s.apptDate || S.todayStr())}">
+        <div class="slotRow">${["朝","昼","夕方","夜"].map(x =>
+          `<button data-slot="${x}" class="${s.apptSlot === x ? "sel" : ""}">${x}</button>`).join("")}</div>
+        <button class="primary" id="apptConfirm" style="width:100%">この日時でアポを記録</button>
+      </div>
+    </div>
+    <div class="floorGrid">
+      <button id="floorDown">↓ 下のフロアへ</button>
+      <button id="floorUp">↑ 上のフロアへ</button>
+    </div>
+    <label>メモ（任意）</label>
+    <textarea id="memo" placeholder="例: 18時から20時">${esc(s.memoDraft || "")}</textarea>
+    <div class="row" style="margin-top:10px">
+      <input id="jumpRoom" inputmode="numeric" placeholder="部屋番号を直接指定 例:305">
+      <button id="jumpBtn" style="flex:0 0 90px">移動</button>
+    </div>
+    <button class="primary" id="closeBtn" style="width:100%;margin-top:14px;padding:14px">
+      この棟を締める（総戸数 ${S.sessionCount()}）</button>
+    <p class="small">${esc(s.lastSaved || "")}</p>`;
+    card.querySelectorAll("[data-detail]").forEach(el =>
+      el.onclick = () => onDetail(el.dataset.detail));
+    card.querySelectorAll("[data-auth]").forEach(el =>
+      el.onclick = () => { s.authority = el.dataset.auth; renderInput(); });
+    card.querySelectorAll("[data-slot]").forEach(el =>
+      el.onclick = () => { s.apptSlot = el.dataset.slot; renderInput(); });
+    const ad = $("apptDate"); if (ad) ad.onchange = () => { s.apptDate = ad.value; };
+    const ac = $("apptConfirm");
+    if (ac) ac.onclick = () => {
+      s.apptDate = $("apptDate").value;
+      if (!s.apptDate) { alert("アポの日付を入れてください"); return; }
+      recordVisit("アポ");
+    };
+    $("floorUp").onclick = () => moveFloor(1);
+    $("floorDown").onclick = () => moveFloor(-1);
+    $("undoBtn").onclick = undoLast;
+    $("closeBtn").onclick = () => {
+      const cnt = S.sessionCount();
+      const input = prompt("回った総戸数を入れて締めます", String(cnt));
+      if (input === null) return;
+      const total = parseInt(input, 10);
+      if (!total || total < 1) { alert("総戸数は1以上で入れてください。"); return; }
+      S.closeSession(total);
+      alert(b.name + " を締めました。総戸数" + total + "で統計に入ります。");
+      renderDetail();
+    };
+    $("jumpBtn").onclick = () => {
+      const p = D.parseRoom($("jumpRoom").value);
+      if (!p) { alert("部屋番号の形が違います（例: 305）"); return; }
+      s.floor = p.floor; s.seq = p.seq; s.stage = 1; s.pendingAppt = false;
+      renderInput();
+    };
+    $("memo").oninput = e => { s.memoDraft = e.target.value; };
+  }
+  function moveFloor(delta) {
+    const s = st.activeSession; if (!s) return;
+    const nextFloor = Math.max(1, s.floor + delta);
+    if (nextFloor === s.floor) return;
+    const pos = D.startFloorRoom(nextFloor, S.skipSetFor(current));
+    s.floor = pos.floor; s.seq = pos.seq; s.stage = 1; s.pendingAppt = false;
+    renderInput();
+  }
+  function onDetail(detail) {
+    const s = st.activeSession; if (!s) return;
+    if (detail === "__face") { s.stage = 2; renderInput(); return; }
+    if (detail === "__back") { s.stage = 1; s.pendingAppt = false; renderInput(); return; }
+    if (detail === "アポ") { s.pendingAppt = true; renderInput(); return; }
+    recordVisit(detail);
+  }
+  let recording = false;
+  function recordVisit(detail) {
+    const s = st.activeSession;
+    if (!s || recording) return;
+    const warning = D.roomWarning(current.total, s.seq, S.sessionCount());
+    if (warning && !confirm(warning)) return;
+    recording = true;
+    try {
+      const room = D.roomNumber(s.floor, s.seq);
+      const authority = s.stage === 2 ? s.authority : "";
+      const v = {id: null, clientId: S.newId(), buildingId: current.id, building: current.name,
+        room, code: D.codeForDetail(detail, authority), status: detail, detail, authority,
+        apptDate: detail === "アポ" ? s.apptDate : "",
+        apptSlot: detail === "アポ" ? s.apptSlot : "",
+        sessionId: s.id, contractStatus: D.CONTRACT_DETAILS.includes(detail) ? "active" : "",
+        apptOutcome: "", memo: (s.memoDraft || "").trim(), date: S.todayStr(),
+        member: S.myName(), memberId: S.myId(),
+        createdAt: new Date().toISOString(), pending: true};
+      S.addVisit(v);
+      s.lastSaved = "記録済み: " + room + "号室 " + visitLabel(v);
+      s.memoDraft = ""; s.stage = 1; s.pendingAppt = false;
+      const next = D.advanceRoom({floor: s.floor, seq: s.seq}, S.skipSetFor(current));
+      s.floor = next.floor; s.seq = next.seq;
+      renderDetail();
+    } finally { recording = false; }
+  }
+  async function undoLast() {
+    const last = st.undoStack[st.undoStack.length - 1];
+    if (!last) return;
+    if (!confirm("直前の記録を取り消しますか？\n" + last.building + " " + last.room + "号室 " + visitLabel(last))) return;
+    try {
+      await S.deleteVisit(last);
+      if (st.activeSession) {
+        const p = D.parseRoom(last.room);
+        if (p && last.sessionId === st.activeSession.id) {
+          st.activeSession.floor = p.floor; st.activeSession.seq = p.seq;
+        }
+        st.activeSession.stage = 1; st.activeSession.pendingAppt = false;
+        st.activeSession.lastSaved = "取り消しました: " + last.room + "号室";
+      }
+      renderDetail();
+    } catch (e) { alert("取り消しに失敗しました: " + e.message); }
+  }
+
+  /* ---------- 再訪 ---------- */
+  function renderRevisit() {
+    const latest = S.latestByRoom();
+    const appts = latest.filter(v => D.detailOf(v) === "アポ")
+      .sort((a, b) => D.apptSortKey(a) < D.apptSortKey(b) ? -1 : 1);
+    const revisits = latest.filter(v =>
+      ["再訪","商談（外）","商談（中）"].includes(D.detailOf(v)))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    $("revisitView").innerHTML = `
+    <h2>アポ（日時順）</h2>${apptRows(appts, true)}
+    <h2>再訪・商談中</h2>
+    ${revisits.length ? '<div class="list">' + revisits.map(v =>
+      `<button class="item" data-open="${esc(v.buildingId || "")}">
+       <div class="name">${esc(v.building || "")} ${esc(v.room)}号室</div>
+       <div class="sub">${esc(visitLabel(v))}・${esc(v.member || "")}・${esc(v.date || "")} ${esc(v.memo || "")}</div>
+       </button>`).join("") + "</div>"
+      : '<p class="small">再訪・商談中の部屋はありません。</p>'}`;
+    bindApptOutcomes($("revisitView"));
+    $("revisitView").querySelectorAll("[data-open]").forEach(el =>
+      el.onclick = () => { if (el.dataset.open) openBuilding(el.dataset.open); });
+  }
+
+  /* ---------- 統計 ---------- */
+  function periodStart() {
+    const v = $("statsPeriod").value;
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    if (v === "today") return now;
+    if (v === "week") { const d = new Date(now); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
+    if (v === "month") return new Date(now.getFullYear(), now.getMonth(), 1);
+    return null;
+  }
+  function statsTable(title, sessionList, visitList) {
+    const s = D.summarize(sessionList, visitList);
+    const d = s.detail;
+    return `<h2>${esc(title)}</h2>
+    <div class="metrics">
+      <div><div class="num">${s.total}</div><div class="cap">訪問トータル</div></div>
+      <div><div class="num">${s.contactRate}</div><div class="cap">接触率（${s.contact}件）</div></div>
+      <div><div class="num">${s.gain}</div><div class="cap">契約</div></div>
+    </div>
+    <table>
+      <tr><td>不在（割り出し）</td><td>${s.absent}</td></tr>
+      <tr><td>インターホンアウト</td><td>${s.interphone}</td></tr>
+      <tr><td>未設</td><td>${s.misetsu}</td></tr>
+      <tr><td>対面（主権${s.shuken}・副主権${s.fuku}）</td><td>${s.face}</td></tr>
+      <tr><td>拒否</td><td>${d["拒否"] || 0}</td></tr>
+      <tr><td>商談（外）／商談（中）</td><td>${d["商談（外）"] || 0}／${s.takunai}</td></tr>
+      <tr><td>再訪／アポ</td><td>${d["再訪"] || 0}／${d["アポ"] || 0}</td></tr>
+      <tr><td>契約（即決）／契約（アポ）</td><td>${d["契約（即決）"] || 0}／${d["契約（アポ）"] || 0}</td></tr>
+      <tr><td>接触に対する契約率</td><td>${s.gainPerContact}</td></tr>
+      <tr><td>1件当たりの訪問数</td><td>${s.visitsPerContract == null ? "∞" : s.visitsPerContract}</td></tr>
+    </table>`;
+  }
+  function compareTable(title, data, attr, labels) {
+    return `<h2>${esc(title)}</h2><table>
+    <tr><th>区分</th><th>訪問</th><th>接触率</th><th>商談率</th><th>契約率</th><th>契約</th></tr>` +
+    labels.map(([value, label]) => {
+      const ss = data.sessions.filter(s => {
+        const b = S.buildingById.get(String(s.buildingId));
+        return b && b[attr] === value;
+      });
+      const ids = new Set(ss.map(s => s.id));
+      const s = D.summarize(ss, data.visits.filter(v => ids.has(v.sessionId)));
+      return `<tr><td>${esc(label)}</td><td>${s.total}</td><td>${s.contactRate}</td>
+        <td>${s.shodanRate}</td><td>${s.gainRate}</td><td>${s.gain}</td></tr>`;
+    }).join("") + "</table>";
+  }
+  function renderStats() {
+    const from = periodStart();
+    const data = S.eligibleData(null, from);
+    let html = "";
+    if (!data.sessions.length) {
+      html += '<p class="small">この期間に、総戸数を入れて締めた回がまだありません。</p>';
+    }
+    html += statsTable("全体", data.sessions, data.visits);
+    html += `<h2>今月の契約ランキング</h2>` + rankingHtml(99);
+    html += compareTable("オートロック比較", data, "al",
+      [["なし","オートロックなし"],["あり","オートロックあり"]]);
+    html += compareTable("無料Wi-Fi比較", data, "wifi",
+      [["なし","無料Wi-Fiなし"],["あり","無料Wi-Fiあり"]]);
+    const names = [...new Set(data.sessions.map(s => s.member || "不明"))];
+    const visible = S.isAdmin() ? names : names.filter(n => n === S.myName());
+    html += visible.map(n => {
+      const ss = data.sessions.filter(s => (s.member || "不明") === n);
+      const ids = new Set(ss.map(s => s.id));
+      return statsTable(S.isAdmin() ? n : n + "（自分）", ss,
+        data.visits.filter(v => ids.has(v.sessionId)));
+    }).join("");
+    if (S.isAdmin() && names.length) {
+      html += `<h2>メンバー比較</h2><table>
+      <tr><th>担当</th><th>訪問</th><th>接触</th><th>商談</th><th>契約</th><th>接触→契約</th><th>再訪</th></tr>` +
+      names.map(n => {
+        const ss = data.sessions.filter(s => (s.member || "不明") === n);
+        const ids = new Set(ss.map(s => s.id));
+        const s = D.summarize(ss, data.visits.filter(v => ids.has(v.sessionId)));
+        return `<tr><td>${esc(n)}</td><td>${s.total}</td><td>${s.contact}</td><td>${s.shodan}</td>
+          <td>${s.gain}</td><td>${s.gainPerContact}</td><td>${s.detail["再訪"] || 0}</td></tr>`;
+      }).join("") + "</table>";
+    }
+    $("statsBody").innerHTML = html;
+  }
+
+  /* ---------- 目標設定 ---------- */
+  function renderGoals() {
+    const goal = S.myGoal();
+    const all = S.eligibleData(S.myId(), null);
+    const sum = D.summarize(all.sessions, all.visits);
+    const visitGoal = D.derivedVisitGoal(goal.monthlyContracts, sum.visitsPerContract);
+    const monthGain = S.monthContracts(S.myId());
+    const cancel = D.cancelRate(st.visits.filter(v => String(v.memberId) === String(S.myId())));
+    $("goalsView").innerHTML = `
+    <h2>今月の目標</h2>
+    <label>月の契約数</label>
+    <input id="goalContracts" type="number" min="0" inputmode="numeric" value="${goal.monthlyContracts || ""}">
+    <label>キャンセル率の上限（%）</label>
+    <input id="goalCancel" type="number" min="0" max="100" step="0.1" inputmode="decimal"
+      value="${goal.cancelRateLimit == null ? "" : goal.cancelRateLimit}">
+    <button class="primary" id="saveGoalBtn" style="width:100%;margin-top:18px;padding:14px">保存</button>
+    <p class="error" id="goalError"></p>
+    <h2>進捗</h2>
+    <table>
+      <tr><td>今月の契約数</td><td>${monthGain} / ${goal.monthlyContracts || "-"}件</td></tr>
+      <tr><td>キャンセル率</td><td>${cancel.rate == null ? "-" : cancel.rate + "%"}（上限 ${goal.cancelRateLimit == null ? "-" : goal.cancelRateLimit + "%"}）</td></tr>
+      <tr><td>接触に対する契約率</td><td>${sum.gainPerContact}</td></tr>
+      <tr><td>1件当たりの訪問数</td><td>${sum.visitsPerContract == null ? "∞" : sum.visitsPerContract}</td></tr>
+      <tr><td>今月の訪問数目標（獲得率から自動算出）</td><td>${visitGoal == null ? "∞" : visitGoal}</td></tr>
+    </table>`;
+    $("saveGoalBtn").onclick = async () => {
+      const contracts = Math.max(0, parseInt($("goalContracts").value, 10) || 0);
+      const cancelRaw = $("goalCancel").value.trim();
+      const cancelLimit = cancelRaw === "" ? null : Math.min(100, Math.max(0, parseFloat(cancelRaw)));
+      try {
+        await S.saveGoal(contracts, cancelLimit);
+        alert("目標を保存しました。");
+        renderGoals();
+      } catch (e) {
+        $("goalError").textContent = "保存に失敗しました: " + e.message;
+      }
+    };
+  }
+
+  /* ---------- 3本線メニューと各パネル ---------- */
+  function openDrawer() {
+    $("drawerTitle").textContent = S.myName() + " さん";
+    $("drawerBody").innerHTML = `
+      ${S.isAdmin() ? '<button class="menuItem" data-panel="admin">管理</button>' : ""}
+      <button class="menuItem" data-panel="notify">通知設定</button>
+      <button class="menuItem" data-panel="csv">CSV</button>
+      <button class="menuItem" id="menuReload">最新に更新</button>
+      <button class="menuItem" id="menuLogout">ログアウト</button>
+      ${st.queue.length ? `<p class="small">同期待ち ${st.queue.length}件</p>` : ""}`;
+    $("drawerWrap").classList.remove("hidden");
+    $("drawerBody").querySelectorAll("[data-panel]").forEach(el =>
+      el.onclick = () => { closeDrawer(); renderPanel(el.dataset.panel); });
+    $("menuReload").onclick = async () => {
+      closeDrawer();
+      try { await S.load(); await S.syncQueue(); switchTab(tab); updateNotice(); }
+      catch (e) { alert("更新に失敗しました: " + e.message); }
+    };
+    $("menuLogout").onclick = async () => {
+      closeDrawer();
+      await Api.logout();
+      location.reload();
+    };
+  }
+  function closeDrawer() { $("drawerWrap").classList.add("hidden"); }
+  function renderPanel(kind) {
+    showOnly("panelView");
+    if (kind === "admin") renderAdmin();
+    if (kind === "notify") renderNotify();
+    if (kind === "csv") renderCsv();
+    window.scrollTo(0, 0);
+  }
+  function panelHead(title) {
+    return `<button class="plain" id="panelBack">← 戻る</button><h2>${esc(title)}</h2>`;
+  }
+  function bindPanelBack() { $("panelBack").onclick = () => switchTab(tab); }
+
+  function renderAdmin() {
+    const recent = st.visits.slice().reverse().slice(0, 50);
+    $("panelView").innerHTML = panelHead("管理") + `
+    <h2>メンバー</h2>
+    <div class="list">${st.members.map(m => {
+      const isSelf = String(m.id) === String(S.myId());
+      return `<div class="histRow"><div class="grow"><b>${esc(m.name)}${isSelf ? "（自分）" : ""}</b>
+        <div class="small">${m.active ? "有効" : "停止中"}・${esc(m.role)}${isSelf ? "・変更不可" : ""}</div></div>
+        <select data-role="${esc(m.id)}" ${isSelf ? "disabled" : ""} style="width:auto">
+          <option value="member" ${m.role === "member" ? "selected" : ""}>member</option>
+          <option value="admin" ${m.role === "admin" ? "selected" : ""}>admin</option></select>
+        <button data-toggle="${esc(m.id)}" ${isSelf ? "disabled" : ""}>${m.active ? "停止する" : "有効化"}</button>
+      </div>`;
+    }).join("") || '<p class="small">メンバーなし</p>'}</div>
+    <label>メンバー追加（招待後にSupabaseのUsersでUUIDをコピーして貼る）</label>
+    <input id="newMemberId" placeholder="UUID">
+    <div class="row" style="margin-top:8px"><input id="newMemberName" placeholder="名前">
+      <select id="newMemberRole"><option value="member">member</option><option value="admin">admin</option></select></div>
+    <button id="addMemberBtn" style="width:100%;margin-top:8px">メンバーとして登録</button>
+    <p class="error" id="adminError"></p>
+    <h2>稼働中表示の見える範囲</h2>
+    <select id="presenceVisibility">
+      <option value="admin">管理者だけ</option><option value="all">全員</option>
+      <option value="hidden">非表示</option></select>
+    <h2>通知の受け取る範囲</h2>
+    <label>稼働開始（その日の初稼働だけ）</label>
+    <select id="notifyStartScope">
+      <option value="admin">管理者だけ</option><option value="all">全員</option>
+      <option value="none">送らない</option></select>
+    <label>契約</label>
+    <select id="notifyContractScope">
+      <option value="admin">管理者だけ</option><option value="all">全員</option>
+      <option value="none">送らない</option></select>
+    <h2>記録間隔チェック</h2>
+    <div id="intervalBody">${intervalHtml()}</div>
+    <h2>変更履歴</h2>
+    <div id="auditBody"><p class="small">読み込み中…</p></div>
+    <h2>最近の記録</h2>
+    <div class="list">${recent.map(v =>
+      `<div class="histRow"><div class="grow">${esc(v.date || "日付不明")} ${esc(v.member || "")}
+       ${esc(v.building || "")} <b>${esc(v.room)}号室</b> ${esc(visitLabel(v))}</div>
+       <button data-deladmin="${esc(v.clientId || v.id || "")}">削除</button></div>`).join("")
+      || '<p class="small">記録なし</p>'}</div>`;
+    bindPanelBack();
+    $("presenceVisibility").value = st.settings.presenceVisibility || "admin";
+    $("notifyStartScope").value = st.settings.notifications.startScope;
+    $("notifyContractScope").value = st.settings.notifications.contractScope;
+    $("presenceVisibility").onchange = e => {
+      st.settings.presenceVisibility = e.target.value; saveSettingsUi();
+    };
+    $("notifyStartScope").onchange = e => {
+      st.settings.notifications.startScope = e.target.value; saveSettingsUi();
+    };
+    $("notifyContractScope").onchange = e => {
+      st.settings.notifications.contractScope = e.target.value; saveSettingsUi();
+    };
+    $("panelView").querySelectorAll("[data-role]").forEach(el =>
+      el.onchange = () => updateMember(el.dataset.role, {role: el.value}));
+    $("panelView").querySelectorAll("[data-toggle]").forEach(el =>
+      el.onclick = () => {
+        const m = st.members.find(x => String(x.id) === String(el.dataset.toggle));
+        if (m) updateMember(m.id, {active: !m.active});
+      });
+    $("addMemberBtn").onclick = addMember;
+    $("panelView").querySelectorAll("[data-deladmin]").forEach(el =>
+      el.onclick = async () => {
+        const v = st.visits.find(x => String(x.clientId || x.id) === String(el.dataset.deladmin));
+        if (!v || !confirm(v.room + "号室の記録を削除しますか？")) return;
+        try { await S.deleteVisit(v); renderAdmin(); }
+        catch (e) { alert("削除に失敗しました: " + e.message); }
+      });
+    loadAuditInto();
+  }
+  async function saveSettingsUi() {
+    try { await S.saveSettings(); $("adminError").textContent = ""; }
+    catch (e) { $("adminError").textContent = "設定の保存に失敗しました: " + e.message; }
+  }
+  async function updateMember(id, patch) {
+    try {
+      const rows = await Api.json("/rest/v1/members?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers: {"Prefer": "return=representation"},
+        body: JSON.stringify(patch)});
+      if (!rows || !rows[0]) throw new Error("更新されませんでした（権限を確認してください）");
+      st.members = st.members.map(m => String(m.id) === String(id) ? rows[0] : m);
+      renderAdmin();
+    } catch (e) { $("adminError").textContent = "更新に失敗しました: " + e.message; renderAdmin(); }
+  }
+  async function addMember() {
+    const id = $("newMemberId").value.trim();
+    const name = $("newMemberName").value.trim();
+    const role = $("newMemberRole").value;
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      $("adminError").textContent = "UUIDの形が違います。"; return;
+    }
+    if (!name) { $("adminError").textContent = "名前を入れてください。"; return; }
+    if (st.members.some(m => String(m.id) === id)) {
+      $("adminError").textContent = "その人は既に登録されています。"; return;
+    }
+    try {
+      const rows = await Api.json("/rest/v1/members", {method: "POST",
+        headers: {"Prefer": "return=representation"},
+        body: JSON.stringify({id, name, role, active: true})});
+      if (rows && rows[0]) st.members.push(rows[0]);
+      renderAdmin();
+    } catch (e) { $("adminError").textContent = "登録に失敗しました: " + e.message; }
+  }
+  function intervalHtml() {
+    const byMember = {};
+    st.visits.forEach(v => {
+      if (!v.createdAt || !v.date) return;
+      const k = v.member || "不明";
+      (byMember[k] = byMember[k] || []).push(v.createdAt);
+    });
+    const names = Object.keys(byMember);
+    if (!names.length) return '<p class="small">記録がありません。</p>';
+    return "<table><tr><th>担当</th><th>記録数</th><th>1分内の最大</th><th>10秒未満の間隔</th><th></th></tr>" +
+      names.map(n => {
+        const c = D.intervalCheck(byMember[n]);
+        return `<tr><td>${esc(n)}</td><td>${c.count}</td><td>${c.maxPerMinute}</td><td>${c.fast}</td>
+          <td>${c.suspicious ? '<span class="tag warn">要確認</span>' : ""}</td></tr>`;
+      }).join("") + "</table>"
+      + '<p class="small">1分に20件以上は物理的に回れないペースとして「要確認」を出します。</p>';
+  }
+  async function loadAuditInto() {
+    const el = $("auditBody");
+    if (!el) return;
+    try {
+      const rows = await S.loadAudit();
+      if (!rows.length) { el.innerHTML = '<p class="small">変更履歴はまだありません。</p>'; return; }
+      const actionLabel = {insert: "追加", update: "変更", delete: "削除"};
+      const tableLabel = {visits: "訪問記録", sessions: "訪問回", members: "メンバー",
+        buildings: "物件", app_settings: "設定", routes: "ルート",
+        route_buildings: "ルート棟", member_goals: "目標",
+        building_notes: "物件メモ", exclusion_revivals: "除外復活"};
+      el.innerHTML = '<div class="list">' + rows.slice(0, 100).map(r =>
+        `<div class="histRow"><div class="grow">
+         <b>${esc(r.actor_name || "不明")}</b> ${esc(tableLabel[r.table_name] || r.table_name)}を${esc(actionLabel[r.action] || r.action)}
+         ${r.building_name ? esc(r.building_name) : ""} ${r.room ? esc(r.room) + "号室" : ""}
+         <div class="small">${esc(String(r.created_at || "").slice(0, 19).replace("T", " "))}</div>
+         </div></div>`).join("") + "</div>";
+    } catch (e) {
+      el.innerHTML = '<p class="small">変更履歴を読めませんでした。v2の追加SQLが実行済みか確認してください。</p>';
+    }
+  }
+
+  /* ---------- 通知設定 ---------- */
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+      || window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iPhone|iPad|iPod/.test(navigator.userAgent)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function urlBase64ToUint8Array(s) {
+    const padding = "=".repeat((4 - s.length % 4) % 4);
+    const base64 = (s + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(base64);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  async function refreshPushState() {
+    if (!Api.vapidPublicKey) { pushState = "no-key"; return pushState; }
+    if (isIOS() && !isStandalone()) { pushState = "needs-home"; return pushState; }
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      pushState = "unsupported"; return pushState;
+    }
+    if (Notification.permission === "denied") { pushState = "denied"; return pushState; }
+    let sub = null;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      sub = await reg.pushManager.getSubscription();
+    } catch (e) {}
+    pushState = (Notification.permission === "granted" && sub) ? "on" : "needs-permission";
+    return pushState;
+  }
+  async function enablePush() {
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js");
+      await navigator.serviceWorker.ready;
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { await refreshPushState(); updateNotice(); return; }
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(Api.vapidPublicKey)});
+      }
+      const json = sub.toJSON();
+      await Api.json("/rest/v1/push_subscriptions", {method: "POST",
+        headers: {"Prefer": "resolution=merge-duplicates,return=minimal"},
+        body: JSON.stringify({member_id: S.myId(), endpoint: sub.endpoint,
+          p256dh: json.keys.p256dh, auth: json.keys.auth,
+          user_agent: navigator.userAgent, updated_at: new Date().toISOString()})});
+      await refreshPushState(); updateNotice();
+      alert("通知をONにしました。");
+      if (!$("panelView").classList.contains("hidden")) renderNotify();
+    } catch (e) {
+      alert("通知をONにできませんでした: " + e.message);
+    }
+  }
+  async function renderNotify() {
+    await refreshPushState();
+    const statusText = {
+      "on": "通知はONです。この端末に届きます。",
+      "needs-home": "ホーム画面に追加したアイコンから開いてください。",
+      "needs-permission": "通知はまだONになっていません。",
+      "denied": "通知が許可されていません。iPhoneの設定から許可してください。",
+      "no-key": "通知の送信設定が未完了です。",
+      "unsupported": "この端末・ブラウザではプッシュ通知が使えません。"
+    }[pushState] || "";
+    $("panelView").innerHTML = panelHead("通知設定") + `
+    <p class="small">${esc(statusText)}</p>
+    ${pushState === "needs-permission"
+      ? '<button class="primary" id="notifyOnBtn" style="width:100%;padding:13px">通知をONにする</button>' : ""}
+    ${pushState === "on"
+      ? '<button id="notifyTestBtn" style="width:100%;padding:13px">テスト通知を自分に送る</button>' : ""}
+    <h2>受け取る通知</h2>
+    <label class="checkRow"><input type="checkbox" id="prefAppt" ${st.notifyPrefs.appt ? "checked" : ""}>アポ通知（前日20時・当日8時）</label>
+    <label class="checkRow"><input type="checkbox" id="prefStart" ${st.notifyPrefs.start ? "checked" : ""}>稼働開始の通知</label>
+    <label class="checkRow"><input type="checkbox" id="prefContract" ${st.notifyPrefs.contract ? "checked" : ""}>契約の通知</label>
+    <label class="checkRow"><input type="checkbox" id="prefGoal" ${st.notifyPrefs.goal ? "checked" : ""}>目標達成の通知</label>`;
+    bindPanelBack();
+    const onBtn = $("notifyOnBtn"); if (onBtn) onBtn.onclick = enablePush;
+    const testBtn = $("notifyTestBtn");
+    if (testBtn) testBtn.onclick = async () => {
+      try {
+        const r = await Api.notify({type: "test"});
+        alert("テスト通知を送りました（送信先 " + (r && r.sent != null ? r.sent : "?") + "件）。");
+      } catch (e) { alert("テスト通知に失敗しました: " + e.message); }
+    };
+    ["prefAppt","prefStart","prefContract","prefGoal"].forEach(id => {
+      $(id).onchange = async () => {
+        st.notifyPrefs = {appt: $("prefAppt").checked, start: $("prefStart").checked,
+          contract: $("prefContract").checked, goal: $("prefGoal").checked};
+        try {
+          await Api.json("/rest/v1/notification_prefs", {method: "POST",
+            headers: {"Prefer": "resolution=merge-duplicates,return=minimal"},
+            body: JSON.stringify(Object.assign(
+              {member_id: S.myId(), updated_at: new Date().toISOString()}, st.notifyPrefs))});
+        } catch (e) {}
+      };
+    });
+  }
+
+  /* ---------- CSV ---------- */
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = "", inQ = false;
+    text = text.replace(/^\ufeff/, "");
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+        else cell += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); cell = ""; rows.push(row); row = [];
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.some(x => x !== ""));
+  }
+  function renderCsv() {
+    $("panelView").innerHTML = panelHead("CSV") + `
+    <button id="exportBtn" style="width:100%;padding:13px">CSV書き出し</button>
+    <label>CSV読み込み</label>
+    <input id="importFile" type="file" accept=".csv">
+    <p class="small">書き出しはバックアップ用です。読み込みは共有データベースへ登録します。</p>`;
+    bindPanelBack();
+    $("exportBtn").onclick = () => {
+      const head = ["訪問日","担当者","マンション名","棟ID","部屋番号","結果コード","結果","メモ",
+        "詳細","主権/副主権","アポ日付","アポ時間帯","セッションID","セッション総戸数",
+        "セッション締め済み","契約状態"];
+      const sMap = new Map(st.sessions.map(s => [s.id, s]));
+      const lines = [head.join(",")].concat(st.visits.map(v => {
+        const s = v.sessionId ? sMap.get(v.sessionId) : null;
+        return [v.date || "", v.member || "", v.building || "", v.buildingId || "", v.room,
+          v.code, visitLabel(v), v.memo || "", D.detailOf(v), D.authorityOf(v),
+          v.apptDate || "", v.apptSlot || "", v.sessionId || "",
+          s && s.totalVisited != null ? s.totalVisited : "", s ? (s.closed ? "1" : "0") : "",
+          v.contractStatus || ""]
+          .map(x => '"' + String(x).replaceAll('"', '""') + '"').join(",");
+      }));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], {type: "text/csv"}));
+      a.download = "訪問記録.csv"; a.click();
+    };
+    $("importFile").onchange = async e => {
+      const file = e.target.files[0]; if (!file) return;
+      try {
+        const rows = parseCsv(await file.text()).slice(1);
+        const items = rows.filter(c => c.length >= 6).map(c => ({
+          date: c[0], member: c[1], building: c[2], buildingId: c[3], room: c[4],
+          code: +c[5], status: c[6] || "", memo: c[7] || "", detail: c[8] || "",
+          authority: c[9] || "", apptDate: c[10] || "", apptSlot: c[11] || "",
+          sessionId: c[12] || null,
+          sessionTotal: c[13] === "" || c[13] == null ? null : +c[13],
+          sessionClosed: c[14] === "1", contractStatus: c[15] || ""
+        })).filter(v => v.room && v.code >= 1 && v.code <= 7);
+        if (!confirm(items.length + "件を共有データベースに登録します。よろしいですか？")) return;
+        const sMap = new Map();
+        items.forEach(v => {
+          if (v.sessionId && !sMap.has(v.sessionId)) {
+            sMap.set(v.sessionId, {id: v.sessionId, member: v.member, memberId: S.myId(),
+              buildingId: v.buildingId, building: v.building,
+              startedAt: (v.date || S.todayStr()) + "T00:00:00", endedAt: null,
+              totalVisited: v.sessionTotal, closed: v.sessionClosed});
+          }
+        });
+        sMap.forEach(s => { if (!st.sessions.some(x => x.id === s.id)) st.sessions.push(s); });
+        for (const s of sMap.values()) {
+          await Api.json("/rest/v1/sessions", {method: "POST",
+            headers: {"Prefer": "resolution=merge-duplicates,return=minimal"},
+            body: JSON.stringify({id: s.id, member_id: S.myId(), member_name: s.member,
+              building_id: S.buildingById.has(String(s.buildingId)) ? s.buildingId : null,
+              building_name: s.building, started_at: s.startedAt, ended_at: s.endedAt,
+              total_visited: s.totalVisited, closed: s.closed,
+              updated_at: new Date().toISOString()})}).catch(() => {});
+        }
+        for (let i = 0; i < items.length; i += 500) {
+          const chunk = items.slice(i, i + 500).map(v =>
+            S.visitPayload(Object.assign({}, v, {clientId: S.newId(), apptOutcome: ""})));
+          await Api.json("/rest/v1/visits", {method: "POST",
+            headers: {"Prefer": "return=minimal"}, body: JSON.stringify(chunk)});
+        }
+        await S.load();
+        alert(items.length + "件を読み込みました");
+        switchTab("home");
+      } catch (err) {
+        alert("読み込みに失敗しました: " + err.message);
+      } finally { e.target.value = ""; }
+    };
+  }
+
+  /* ---------- 起動・認証 ---------- */
+  function showLogin(msg) {
+    VIEWS.forEach(v => $(v).classList.add("hidden"));
+    $("setPasswordView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    $("tabs").classList.add("hidden");
+    $("menuBtn").classList.add("hidden");
+    $("who").textContent = "";
+    notice("");
+    $("loginError").textContent = msg || "";
+  }
+  function showSetPassword() {
+    VIEWS.forEach(v => $(v).classList.add("hidden"));
+    $("loginView").classList.add("hidden");
+    $("setPasswordView").classList.remove("hidden");
+    $("tabs").classList.add("hidden");
+    $("menuBtn").classList.add("hidden");
+  }
+  async function enterApp() {
+    try {
+      await S.load();
+    } catch (e) {
+      if (S.restoreCache()) {
+        st.offline = true;
+      } else {
+        showLogin("読み込みに失敗しました: " + e.message);
+        return;
+      }
+    }
+    $("who").textContent = S.myName() + " さん";
+    $("tabs").classList.remove("hidden");
+    $("menuBtn").classList.remove("hidden");
+    draftIds = S.loadDraft(routeDate);
+    await refreshPushState();
+    updateNotice();
+    switchTab("home");
+    S.syncQueue();
+  }
+  $("loginBtn").onclick = async () => {
+    $("loginBtn").disabled = true; $("loginError").textContent = "";
+    try {
+      await Api.login($("loginEmail").value.trim(), $("loginPassword").value);
+      $("loginPassword").value = "";
+      await enterApp();
+    } catch (e) { $("loginError").textContent = e.message; }
+    finally { $("loginBtn").disabled = false; }
+  };
+  $("setPasswordBtn").onclick = async () => {
+    const pw = $("newPassword").value;
+    $("setPasswordError").textContent = "";
+    if (pw.length < 6) { $("setPasswordError").textContent = "パスワードは6文字以上にしてください。"; return; }
+    if (pw !== $("newPassword2").value) { $("setPasswordError").textContent = "2つのパスワードが一致しません。"; return; }
+    $("setPasswordBtn").disabled = true;
+    try {
+      await Api.json("/auth/v1/user", {method: "PUT", body: JSON.stringify({password: pw})});
+      Api.saveSession(Api.session);
+      history.replaceState(null, "", location.pathname + location.search);
+      $("newPassword").value = ""; $("newPassword2").value = "";
+      await enterApp();
+    } catch (e) {
+      $("setPasswordError").textContent = "設定に失敗しました: " + e.message;
+    } finally { $("setPasswordBtn").disabled = false; }
+  };
+  async function handleAuthRedirect() {
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const err = hash.get("error_description") || hash.get("error");
+    if (err) {
+      history.replaceState(null, "", location.pathname + location.search);
+      showLogin("リンクが使えませんでした: " + err + "。管理者に招待を送り直してもらってください。");
+      return true;
+    }
+    const token = hash.get("access_token");
+    if (!token) return false;
+    Api.saveSession({access_token: token, refresh_token: hash.get("refresh_token") || ""});
+    try {
+      const user = await Api.json("/auth/v1/user");
+      Api.saveSession(Object.assign({}, Api.session, {user}));
+    } catch (e) {
+      Api.saveSession(null);
+      history.replaceState(null, "", location.pathname + location.search);
+      showLogin("リンクの確認に失敗しました: " + e.message);
+      return true;
+    }
+    const type = hash.get("type") || "";
+    if (type === "invite" || type === "recovery" || type === "signup") {
+      showSetPassword();
+    } else {
+      history.replaceState(null, "", location.pathname + location.search);
+      enterApp();
+    }
     return true;
   }
-  const type=hash.get("type")||"";
-  if(type==="invite"||type==="recovery"||type==="signup"){
-    showSetPassword();
-  }else{
-    localStorage.setItem("hohan_session",JSON.stringify(session));
-    history.replaceState(null,"",location.pathname+location.search);
-    enterShared();
-  }
-  return true;
-}
-
-// ---- 起動 ----
-if(SHARED){
-  handleAuthRedirect().then(handled=>{
-    if(handled)return;
-    try{session=JSON.parse(localStorage.getItem("hohan_session")||"null");}catch(e){session=null;}
-    if(session&&session.access_token&&session.user){
-      enterShared();
-    }else{
-      showLogin("");
-    }
+  document.querySelectorAll("#tabs button").forEach(el =>
+    el.onclick = () => switchTab(el.dataset.tab));
+  $("menuBtn").onclick = openDrawer;
+  $("drawerBg").onclick = closeDrawer;
+  $("q").oninput = renderSearch;
+  $("filterAl").onclick = () => {
+    filters.al = !filters.al;
+    $("filterAl").classList.toggle("sel", filters.al);
+    renderSearch();
+  };
+  $("filterWifi").onclick = () => {
+    filters.wifi = !filters.wifi;
+    $("filterWifi").classList.toggle("sel", filters.wifi);
+    renderSearch();
+  };
+  $("statsPeriod").onchange = renderStats;
+  window.addEventListener("online", () => {
+    st.offline = false; updateNotice(); S.syncQueue(); S.flushNotify();
   });
-}else{
-  members=[{id:"local",name:myName(),role:"admin",active:true}];
-  showApp();
-}
-}
+  window.addEventListener("offline", () => { st.offline = true; updateNotice(); });
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  handleAuthRedirect().then(handled => {
+    if (handled) return;
+    if (Api.session && Api.session.access_token && Api.session.user) enterApp();
+    else showLogin("");
+  });
+})();
 </script>
 </body>
 </html>
